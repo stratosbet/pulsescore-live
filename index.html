@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseScore Live — Matches & Odds</title>
+  <style>
+    :root {
+      --bg: #0b1118;
+      --card: #131c26;
+      --border: #223040;
+      --text: #f0f6fc;
+      --muted: #8b9bb0;
+      --accent: #16a34a;
+      --odds-bg: #1d2b3a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.4;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand span { color: #22c55e; }
+    .badge {
+      font-size: 0.72rem;
+      background: #14532d;
+      color: #86efac;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .match-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .live-time { color: #4ade80; font-weight: 700; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 4px 0;
+      font-weight: 600;
+    }
+    .score { font-size: 1rem; font-weight: 800; color: #ffffff; }
+    .pressure-wrap {
+      margin-top: 8px;
+      background: #0b1118;
+      border-radius: 6px;
+      height: 6px;
+      overflow: hidden;
+    }
+    .pressure-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #eab308);
+    }
+    .pressure-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .odds-btn {
+      margin-top: 10px;
+      width: 100%;
+      background: var(--odds-bg);
+      color: #f8fafc;
+      border: 1px solid #33485e;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .odds-btn:active { background: var(--accent); }
+    .ad-slot {
+      margin-top: 16px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PULSE<span>SCORE</span></div>
+    <div class="badge">LIVE • TEST MODE</div>
+  </header>
+
+  <main id="matches"></main>
+
+  <div class="ad-slot">
+    Ad / Affiliate Slot Ready (Insert approved ad script or geo-routed partner link here)
+  </div>
+
+  <script>
+    const DATA_MODE = "sample"; // Change to "footballData" when testing with a free token
+    const FOOTBALL_DATA_TOKEN = ""; // Paste free token here only for testing
+
+    const PARTNER_LINKS = [
+      { name: "Partner A", url: "https://example.com/?ref=partnerA" },
+      { name: "Partner B", url: "https://example.com/?ref=partnerB" },
+      { name: "Partner C", url: "https://example.com/?ref=partnerC" }
+    ];
+
+    const SAMPLE_MATCHES = [
+      {
+        id: 101,
+        league: "Premier League",
+        minute: "67'",
+        home: "Arsenal",
+        away: "Chelsea",
+        homeScore: 2,
+        awayScore: 1,
+        pressure: 78,
+        tip: "High home attack pressure in last 10m",
+        bestOdds: "1.74"
+      },
+      {
+        id: 102,
+        league: "La Liga",
+        minute: "34'",
+        home: "Real Madrid",
+        away: "Sevilla",
+        homeScore: 1,
+        awayScore: 0,
+        pressure: 62,
+        tip: "Steady possession; corners building",
+        bestOdds: "1.52"
+      }
+    ];
+
+    function normalizeFromFootballData(apiMatch) {
+      return {
+        id: apiMatch.id,
+        league: apiMatch.competition?.name || "League",
+        minute: apiMatch.status === "IN_PLAY" ? "LIVE" : apiMatch.status,
+        home: apiMatch.homeTeam?.shortName || apiMatch.homeTeam?.name || "Home",
+        away: apiMatch.awayTeam?.shortName || apiMatch.awayTeam?.name || "Away",
+        homeScore: apiMatch.score?.fullTime?.home ?? 0,
+        awayScore: apiMatch.score?.fullTime?.away ?? 0,
+        pressure: 65,
+        tip: "Testing feed (delayed on free plan)",
+        bestOdds: "1.80"
+      };
+    }
+
+    async function loadMatches() {
+      if (DATA_MODE === "footballData" && FOOTBALL_DATA_TOKEN) {
+        try {
+          const res = await fetch("https://api.football-data.org/v4/matches", {
+            headers: { "X-Auth-Token": FOOTBALL_DATA_TOKEN }
+          });
+          const data = await res.json();
+          const normalized = (data.matches || []).slice(0, 10).map(normalizeFromFootballData);
+          if (normalized.length > 0) {
+            renderMatches(normalized);
+            return;
+          }
+        } catch (err) {
+          console.error("API test fetch failed:", err);
+        }
+      }
+      renderMatches(SAMPLE_MATCHES);
+    }
+
+    function getNextPartnerUrl() {
+      const key = "pulsescore_rot_idx";
+      const current = Number(localStorage.getItem(key) || "0");
+      const chosen = PARTNER_LINKS[current % PARTNER_LINKS.length];
+      localStorage.setItem(key, String((current + 1) % PARTNER_LINKS.length));
+      return chosen.url;
+    }
+
+    function renderMatches(matches) {
+      const container = document.getElementById("matches");
+      container.innerHTML = matches.map(m => `
+        <article class="match-card">
+          <div class="meta">
+            <span>${m.league}</span>
+            <span class="live-time">${m.minute}</span>
+          </div>
+          <div class="row"><span>${m.home}</span><span class="score">${m.homeScore}</span></div>
+          <div class="row"><span>${m.away}</span><span class="score">${m.awayScore}</span></div>
+          <div class="pressure-wrap">
+            <div class="pressure-bar" style="width:${m.pressure}%"></div>
+          </div>
+          <div class="pressure-label">Pressure Index: ${m.pressure}% — ${m.tip}</div>
+          <button class="odds-btn" onclick="window.open(getNextPartnerUrl(), '_blank', 'noopener')">
+            Check Odds (${m.bestOdds}) →
+          </button>
+        </article>
+      `).join("");
+    }
+
+    loadMatches();
+  </script>
+</body>
+</html>
