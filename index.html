@@ -1,1 +1,681 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBi'SCORES — Live Football Scores</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#14171c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #12151a;
+      --bg-surface: #1b1f26;
+      --bg-subnav: #171b21;
+      --bg-card: #21262e;
+      --bg-card-hover: #272d37;
+      --bg-match-top: rgba(0, 0, 0, 0.22);
+      --border: #2c333e;
+      --text-main: #f3f4f6;
+      --text-muted: #8b949e;
+      --score-color: #ffffff;
+      --badge-ft-bg: #2f3744;
+      --badge-ft-text: #9ca3af;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.16);
+      --green: #10b981;
+      --red: #ef4444;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f3f4f6;
+      --bg-surface: #ffffff;
+      --bg-subnav: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f9fafb;
+      --bg-match-top: #f1f5f9;
+      --border: #e2e8f0;
+      --text-main: #111827;
+      --text-muted: #64748b;
+      --score-color: #0f172a;
+      --badge-ft-bg: #e2e8f0;
+      --badge-ft-text: #475569;
+      --accent: #d97706;
+      --accent-glow: rgba(245, 158, 11, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #ffffff 0%, #d1d5db 100%);
+      color: #12151a;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .brand-text span { color: var(--accent); }
+
+    .brand-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-main);
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    /* SUB NAV (SPORTS) */
+    .subnav {
+      background: var(--bg-subnav);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .subnav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-x: auto;
+    }
+
+    .sport-tabs {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .sport-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 12px 0;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sport-tab.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+    }
+
+    .live-pill {
+      background: var(--accent);
+      color: #12151a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .live-pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #12151a;
+    }
+
+    /* MAIN 3-COLUMN LAYOUT */
+    .layout {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+      display: grid;
+      grid-template-columns: 180px 1fr 220px;
+      gap: 16px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* SIDEBARS */
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .panel-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .league-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .league-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .league-item:hover { background: var(--bg-card); color: var(--text-main); }
+    .league-item.active {
+      background: var(--accent-glow);
+      color: var(--text-main);
+      border-left: 2px solid var(--accent);
+    }
+
+    /* CENTER FEED */
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .feed-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .match-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .match-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
+    .match-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: var(--bg-match-top);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .badge-live {
+      background: var(--accent);
+      color: #12151a;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 3px;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-ft {
+      background: var(--badge-ft-bg);
+      color: var(--badge-ft-text);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .match-body {
+      padding: 16px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .team {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .team.home { justify-content: flex-end; text-align: right; }
+    .team.away { justify-content: flex-start; text-align: left; }
+
+    .crest {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .score-box {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--score-color);
+      padding: 0 8px;
+      white-space: nowrap;
+    }
+
+    .match-foot {
+      padding: 6px 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .event-tag {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    /* RIGHT SIDEBAR WIDGET */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill { height: 100%; border-radius: 3px; }
+    .fill-amber { background: var(--accent); }
+    .fill-green { background: var(--green); }
+    .fill-slate { background: #64748b; }
+
+    /* FOOTER */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    footer strong { color: var(--text-main); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 12px 12px 32px;
+      }
+      .sidebar-left {
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+      }
+      .sidebar-left .panel-title { display: none; }
+      .league-list {
+        flex-direction: row;
+        gap: 6px;
+      }
+      .league-item {
+        white-space: nowrap;
+        padding: 6px 10px;
+      }
+      .league-item.active {
+        border-left: none;
+        border-bottom: 2px solid var(--accent);
+      }
+      .team { font-size: 15px; }
+      .score-box { font-size: 24px; }
+      .brand-live { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <div class="logo-box">OS</div>
+        <div class="brand-text">OBi'<span>SCORES</span></div>
+        <span class="brand-live"><span class="pulse-dot"></span> LIVE</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" title="Notifications">🔔</button>
+        <button class="icon-btn" title="Account">👤</button>
+        <button class="icon-btn" id="themeToggle" title="Switch Light/Dark Mode" aria-label="Toggle theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SPORTS SUBNAV -->
+  <nav class="subnav">
+    <div class="subnav-inner">
+      <div class="sport-tabs">
+        <button class="sport-tab active">⚽ Football</button>
+        <button class="sport-tab">🏀 Basketball</button>
+        <button class="sport-tab">🎾 Tennis</button>
+        <button class="sport-tab">🏒 Ice Hockey</button>
+      </div>
+      <button class="live-pill"><span class="dot"></span> LIVE (18)</button>
+    </div>
+  </nav>
+
+  <!-- MAIN 3-COLUMN DASHBOARD -->
+  <main class="layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="panel sidebar-left">
+      <div class="panel-title">Top Leagues</div>
+      <ul class="league-list">
+        <li class="league-item active">🏴 EPL</li>
+        <li class="league-item">🇪🇸 La Liga</li>
+        <li class="league-item">🇮🇹 Serie A</li>
+        <li class="league-item">🇩🇪 Bundesliga</li>
+        <li class="league-item">🇫🇷 Ligue 1</li>
+        <li class="league-item">⭐ UCL</li>
+      </ul>
+    </aside>
+
+    <!-- CENTER LIVE SCORES FEED -->
+    <section>
+      <div class="feed-header">
+        <h1 class="feed-title">Live Scores - Today</h1>
+      </div>
+
+      <!-- MATCH 1 -->
+      <article class="match-card">
+        <div class="match-top">
+          <span>Premier League</span>
+          <span class="badge-live">LIVE 68'</span>
+        </div>
+        <div class="match-body">
+          <div class="team home">
+            <span>Liverpool</span>
+            <div class="crest" style="background:#c8102e;">LFC</div>
+          </div>
+          <div class="score-box">3 - 2</div>
+          <div class="team away">
+            <div class="crest" style="background:#6cabdd;">MCI</div>
+            <span>Manchester City</span>
+          </div>
+        </div>
+        <div class="match-foot">
+          <span class="event-tag">GOAL</span>
+          <span>64' M. Salah puts Liverpool ahead</span>
+        </div>
+      </article>
+
+      <!-- MATCH 2 -->
+      <article class="match-card">
+        <div class="match-top">
+          <span>Serie A</span>
+          <span class="badge-live">LIVE 52'</span>
+        </div>
+        <div class="match-body">
+          <div class="team home">
+            <span>Juventus</span>
+            <div class="crest" style="background:#111827;">JUV</div>
+          </div>
+          <div class="score-box">1 - 1</div>
+          <div class="team away">
+            <div class="crest" style="background:#8e1f2f;">ROM</div>
+            <span>Roma</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MATCH 3 -->
+      <article class="match-card">
+        <div class="match-top">
+          <span>Bundesliga</span>
+          <span class="badge-ft">FT</span>
+        </div>
+        <div class="match-body">
+          <div class="team home">
+            <span>Borussia Dortmund</span>
+            <div class="crest" style="background:#fde100; color:#111;">BVB</div>
+          </div>
+          <div class="score-box">2 - 0</div>
+          <div class="team away">
+            <div class="crest" style="background:#dd0741;">RBL</div>
+            <span>RB Leipzig</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- MATCH 4 -->
+      <article class="match-card">
+        <div class="match-top">
+          <span>La Liga</span>
+          <span class="badge-live">LIVE 81'</span>
+        </div>
+        <div class="match-body">
+          <div class="team home">
+            <span>Barcelona</span>
+            <div class="crest" style="background:#004d98;">FCB</div>
+          </div>
+          <div class="score-box">4 - 1</div>
+          <div class="team away">
+            <div class="crest" style="background:#d91a21;">SEV</div>
+            <span>Sevilla</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="panel">
+      <div class="panel-title">Live Momentum</div>
+      <div class="stat-row">
+        <span>LIV</span>
+        <div class="bar-track"><div class="bar-fill fill-amber" style="width:72%;"></div></div>
+        <span>72%</span>
+      </div>
+      <div class="stat-row">
+        <span>JUV</span>
+        <div class="bar-track"><div class="bar-fill fill-slate" style="width:50%;"></div></div>
+        <span>50%</span>
+      </div>
+      <div class="stat-row">
+        <span>BVB</span>
+        <div class="bar-track"><div class="bar-fill fill-amber" style="width:65%;"></div></div>
+        <span>65%</span>
+      </div>
+      <div class="stat-row">
+        <span>FCB</span>
+        <div class="bar-track"><div class="bar-fill fill-green" style="width:84%;"></div></div>
+        <span>84%</span>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <strong>18+ Only.</strong> Please gamble responsibly. OBi'SCORES may contain affiliate links to licensed sportsbooks.
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('obiscores-theme') || 'dark';
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        root.setAttribute('data-theme', 'light');
+        themeToggle.textContent = '🌙';
+      } else {
+        root.removeAttribute('data-theme');
+        themeToggle.textContent = '☀️';
+      }
+      localStorage.setItem('obiscores-theme', theme);
+    }
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+  </script>
+
+</body>
+</html>
