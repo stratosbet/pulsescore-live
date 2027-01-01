@@ -739,3 +739,317 @@
         </div>
         <div class="modal-tabs">
           <button class="m-tab active" data-mtab="p
+      const valPicks = pool.slice(0, 5).map(ev => {
+        const comp = ev.competitions?.[0]?.competitors || [];
+        const h = comp.find(c => c.homeAway === 'home')?.team?.shortDisplayName || 'Home';
+        const a = comp.find(c => c.homeAway === 'away')?.team?.shortDisplayName || 'Away';
+        const ps = getLockedPreStat(ev);
+        return { label: `${h} vs ${a}`, pick: `CS ${ps.estScore}` };
+      });
+
+      safeEl.innerHTML = safePicks.map(p => `<div class="slip-item"><span>${escapeHtml(p.label)}</span><span class="slip-pick">${p.pick}</span></div>`).join('');
+      valEl.innerHTML = valPicks.map(p => `<div class="slip-item"><span>${escapeHtml(p.label)}</span><span class="slip-pick">${p.pick}</span></div>`).join('');
+
+      safeSlipText = `OBi'SCORES Banker Slip (${currentDay}):\n` + safePicks.map(p => `• ${p.label} — ${p.pick}`).join('\n');
+      valueSlipText = `OBi'SCORES 10+ Value Slip (${currentDay}):\n` + valPicks.map(p => `• ${p.label} — ${p.pick}`).join('\n');
+    }
+
+    function renderMatches() {
+      const container = document.getElementById('matchesContainer');
+      document.getElementById('breadcrumbText').textContent = `${currentEmoji} ${currentSport} » ${currentDay} » ${currentStatusLabel}`;
+      document.body.classList.toggle('show-odds', currentStatus === 'odds');
+
+      const leagueFiltered = currentLeague === 'all' ? allEvents : allEvents.filter(ev => ev._leagueSlug === currentLeague);
+      const liveCount = leagueFiltered.filter(ev => getStatusType(ev) === 'live').length;
+      const ftCount = leagueFiltered.filter(ev => getStatusType(ev) === 'ft').length;
+
+      document.getElementById('tabLive').textContent = `🔴 LIVE (${liveCount})`;
+      document.getElementById('tabFt').textContent = `✅ Finished (${ftCount})`;
+
+      const filtered = leagueFiltered.filter(ev => (currentStatus === 'all' || currentStatus === 'odds') ? true : getStatusType(ev) === currentStatus);
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No matches found for this filter on ${currentDay}.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ev => {
+        const comp = ev.competitions?.[0] || {};
+        const comps = comp.competitors || [];
+        const home = comps.find(c => c.homeAway === 'home') || comps[0] || {};
+        const away = comps.find(c => c.homeAway === 'away') || comps[1] || {};
+        const hT = home.team || {};
+        const aT = away.team || {};
+        const st = getStatusType(ev);
+        const kickoff = formatKickoffTime(ev.date);
+        const detail = ev.status?.type?.shortDetail || '';
+        const badge = st === 'live'
+          ? `<span class="badge-live">LIVE ${escapeHtml(ev.status?.displayClock || detail)}</span>`
+          : st === 'ft'
+          ? `<span class="badge-ft">${escapeHtml(detail || 'FT')}</span>`
+          : `<span class="badge-pre">${escapeHtml(kickoff)}</span>`;
+        const score = st === 'pre' ? 'VS' : `${escapeHtml(home.score ?? '0')} - ${escapeHtml(away.score ?? '0')}`;
+        const ps = getLockedPreStat(ev);
+        const oddsObj = comp.odds?.[0];
+        const oddsHtml = oddsObj?.details
+          ? `<span class="odd-pill">Line <span>${escapeHtml(oddsObj.details)}</span></span>`
+          : `<span class="odd-pill">Est. CS <span>${ps.estScore}</span></span>`;
+
+        return `
+          <article class="match-card" data-id="${escapeHtml(ev.id)}">
+            <div class="match-top">
+              <span>${ev._flag} ${escapeHtml(ev._leagueName)}</span>
+              ${badge}
+            </div>
+            <div class="match-body">
+              <button class="star-btn ${starredIds.has(ev.id) ? 'starred' : ''}" data-star="${escapeHtml(ev.id)}" title="Star match">★</button>
+              <div class="team home">
+                <span class="team-click" data-team-id="${escapeHtml(hT.id || '')}" data-team-name="${escapeHtml(hT.displayName || hT.name || '')}" data-team-logo="${escapeHtml(hT.logo || '')}" data-league="${escapeHtml(ev._leagueSlug)}">
+                  <span>${escapeHtml(hT.shortDisplayName || hT.name)}</span>
+                  ${crestHtml(hT.logo, hT.abbreviation)}
+                </span>
+              </div>
+              <div class="score-box">${score}</div>
+              <div class="team away">
+                <span class="team-click" data-team-id="${escapeHtml(aT.id || '')}" data-team-name="${escapeHtml(aT.displayName || aT.name || '')}" data-team-logo="${escapeHtml(aT.logo || '')}" data-league="${escapeHtml(ev._leagueSlug)}">
+                  ${crestHtml(aT.logo, aT.abbreviation)}
+                  <span>${escapeHtml(aT.shortDisplayName || aT.name)}</span>
+                </span>
+              </div>
+            </div>
+            <div class="odds-row">
+              <span style="color:var(--text-muted);font-weight:700;">Pre-Match:</span>
+              ${oddsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.star-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const id = btn.dataset.star;
+          if (starredIds.has(id)) starredIds.delete(id); else starredIds.add(id);
+          localStorage.setItem('obiscores-stars', JSON.stringify([...starredIds]));
+          btn.classList.toggle('starred');
+        });
+      });
+
+      container.querySelectorAll('.team-click').forEach(el => {
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          openTeamPage({
+            id: el.dataset.teamId,
+            name: el.dataset.teamName,
+            logo: el.dataset.teamLogo,
+            league: el.dataset.league,
+          });
+        });
+      });
+
+      container.querySelectorAll('.match-card').forEach(card => {
+        card.addEventListener('click', () => openMatchModal(card.dataset.id));
+      });
+    }
+
+    function openTeamPage(team) {
+      const modal = document.getElementById('matchModal');
+      document.getElementById('matchHeaderBlock').style.display = 'none';
+      document.getElementById('mLeague').textContent = `Team Page • ${team.league.toUpperCase()}`;
+
+      const teamMatches = allEvents.filter(ev => {
+        const comps = ev.competitions?.[0]?.competitors || [];
+        return comps.some(c => String(c.team?.id) === String(team.id) || (c.team?.displayName || c.team?.name) === team.name);
+      });
+
+      const fixturesHtml = teamMatches.length
+        ? teamMatches.map(ev => {
+            const comps = ev.competitions?.[0]?.competitors || [];
+            const h = comps.find(c => c.homeAway === 'home') || {};
+            const a = comps.find(c => c.homeAway === 'away') || {};
+            const st = getStatusType(ev);
+            const score = st === 'pre' ? formatKickoffTime(ev.date) : `${h.score ?? 0} - ${a.score ?? 0}`;
+            return `<div class="team-fixture-row"><span>${escapeHtml(ev._leagueName)}</span><strong>${escapeHtml(h.team?.shortDisplayName || '')} vs ${escapeHtml(a.team?.shortDisplayName || '')}</strong><span style="color:var(--accent);font-weight:700;">${escapeHtml(score)}</span></div>`;
+          }).join('')
+        : `<div style="color:var(--text-muted);">No additional fixtures in the current loaded slate.</div>`;
+
+      document.getElementById('modalBody').innerHTML = `
+        <div class="team-page-head">
+          ${crestHtml(team.logo, team.name)}
+          <div>
+            <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;text-transform:uppercase;">${escapeHtml(team.name)}</div>
+            <div style="font-size:11px;color:var(--text-muted);">Club Profile &amp; Loaded Fixtures</div>
+          </div>
+        </div>
+        <div class="panel-title">Fixtures in Current Slate</div>
+        ${fixturesHtml}
+      `;
+      modal.classList.add('open');
+    }
+
+    async function openMatchModal(id) {
+      const ev = allEvents.find(e => String(e.id) === String(id));
+      if (!ev) return;
+      activeMatch = ev;
+      activeMatchTab = 'prestat';
+
+      const comps = ev.competitions?.[0]?.competitors || [];
+      const home = comps.find(c => c.homeAway === 'home') || {};
+      const away = comps.find(c => c.homeAway === 'away') || {};
+      const st = getStatusType(ev);
+
+      document.getElementById('matchHeaderBlock').style.display = '';
+      document.getElementById('mLeague').textContent = `${ev._flag} ${ev._leagueName}`;
+      document.getElementById('mHome').innerHTML = `<span>${escapeHtml(home.team?.shortDisplayName)}</span>${crestHtml(home.team?.logo, home.team?.abbreviation)}`;
+      document.getElementById('mAway').innerHTML = `${crestHtml(away.team?.logo, away.team?.abbreviation)}<span>${escapeHtml(away.team?.shortDisplayName)}</span>`;
+      document.getElementById('mScore').textContent = st === 'pre' ? formatKickoffTime(ev.date) : `${home.score ?? '0'} - ${away.score ?? '0'}`;
+
+      document.querySelectorAll('.m-tab').forEach(t => t.classList.toggle('active', t.dataset.mtab === 'prestat'));
+      document.getElementById('matchModal').classList.add('open');
+      renderModalTab();
+    }
+
+    function extractStandingsEntries(data) {
+      const groups = data.standings?.groups || data.children || [];
+      for (const g of groups) {
+        const entries = g.standings?.entries || g.entries;
+        if (Array.isArray(entries) && entries.length) return entries;
+      }
+      return [];
+    }
+
+    async function renderModalTab() {
+      const body = document.getElementById('modalBody');
+      if (!activeMatch) return;
+
+      if (activeMatchTab === 'prestat') {
+        const ps = getLockedPreStat(activeMatch);
+        body.innerHTML = `
+          <div class="cs-box">
+            <div>
+              <div style="font-size:10px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Estimated Correct Score</div>
+              <div style="font-size:10px;color:var(--text-muted);">Locked pre-match average snapshot</div>
+            </div>
+            <div class="cs-score">${ps.estScore}</div>
+          </div>
+          ${ps.rows.map(([label, hv, av]) => `
+            <div class="stat-compare">
+              <strong>${hv}</strong>
+              <span class="stat-label">${label}</span>
+              <strong>${av}</strong>
+            </div>
+          `).join('')}
+        `;
+        return;
+      }
+
+      body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:18px;">Loading ${activeMatchTab}...</div>`;
+      if (!activeSummaryCache[activeMatch.id]) {
+        try {
+          const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${activeMatch._leagueSlug}/summary?event=${activeMatch.id}`);
+          activeSummaryCache[activeMatch.id] = await res.json();
+        } catch {
+          body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:18px;">Unable to load live match data right now.</div>`;
+          return;
+        }
+      }
+      const data = activeSummaryCache[activeMatch.id];
+
+      if (activeMatchTab === 'stats') {
+        const teams = data.boxscore?.teams || [];
+        const hS = teams[0]?.statistics || [];
+        const aS = teams[1]?.statistics || [];
+        if (!hS.length) {
+          body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:18px;">Live match stats are available once kickoff begins. Check <strong>Pre-Stat Avg</strong> for pre-match insights.</div>`;
+          return;
+        }
+        const find = (arr, n) => arr.find(s => s.name === n)?.displayValue || '—';
+        const keys = [['possessionPct','Possession %'],['totalShots','Shots'],['shotsOnTarget','Shots on Target'],['wonCorners','Corners'],['foulsCommitted','Fouls'],['yellowCards','Yellow Cards']];
+        body.innerHTML = keys.map(([k, l]) => `<div class="stat-compare"><strong>${escapeHtml(find(hS,k))}</strong><span class="stat-label">${l}</span><strong>${escapeHtml(find(aS,k))}</strong></div>`).join('');
+        return;
+      }
+
+      if (activeMatchTab === 'summary') {
+        const evs = (data.keyEvents || []).slice().reverse();
+        body.innerHTML = evs.length
+          ? evs.map(e => `<div class="summary-row"><strong>${escapeHtml(e.clock?.displayValue || '')}</strong> — ${escapeHtml(e.text || e.shortText || '')}</div>`).join('')
+          : `<div style="color:var(--text-muted);text-align:center;padding:18px;">No key match events recorded yet.</div>`;
+        return;
+      }
+
+      if (activeMatchTab === 'standings') {
+        const entries = extractStandingsEntries(data);
+        body.innerHTML = entries.length
+          ? entries.slice(0, 20).map((e, i) => {
+              const t = e.team || {};
+              const name = t.displayName || t.shortDisplayName || t.name || 'Team';
+              const pts = e.stats?.find(s => s.name === 'points')?.displayValue ?? e.stats?.[3]?.displayValue ?? '0';
+              const gp = e.stats?.find(s => s.name === 'gamesPlayed')?.displayValue ?? '';
+              return `<div class="standing-row"><strong>${i + 1}.</strong><span style="display:flex;align-items:center;gap:6px;">${crestHtml(t.logos?.[0]?.href || t.logo, t.abbreviation)}<span>${escapeHtml(name)}</span></span><span style="color:var(--text-muted);text-align:right;">${escapeHtml(gp ? `${gp} MP` : '')}</span><strong style="text-align:right;color:var(--accent);">${escapeHtml(pts)} pts</strong></div>`;
+            }).join('')
+          : `<div style="color:var(--text-muted);text-align:center;padding:18px;">Standings are not returned by the feed for this competition.</div>`;
+      }
+    }
+
+    document.querySelectorAll('.m-tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.m-tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        activeMatchTab = t.dataset.mtab;
+        renderModalTab();
+      });
+    });
+
+    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('matchModal').classList.remove('open'));
+    document.getElementById('matchModal').addEventListener('click', e => {
+      if (e.target.id === 'matchModal') e.target.classList.remove('open');
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const txt = btn.dataset.copy === 'safe' ? safeSlipText : valueSlipText;
+        if (!txt) return;
+        try {
+          await navigator.clipboard.writeText(txt);
+          const orig = btn.textContent;
+          btn.textContent = '✅ Copied!';
+          setTimeout(() => btn.textContent = orig, 1500);
+        } catch {}
+      });
+    });
+
+    document.querySelectorAll('#sportRow .cat-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#sportRow .cat-link').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSport = btn.dataset.sport;
+        currentEmoji = btn.dataset.emoji;
+        fetchMatches();
+      });
+    });
+
+    document.querySelectorAll('#dayRow .cat-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dayRow .cat-link').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDay = btn.dataset.day;
+        currentOffset = parseInt(btn.dataset.offset, 10) || 0;
+        fetchMatches();
+      });
+    });
+
+    document.querySelectorAll('#statusRow .cat-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#statusRow .cat-link').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentStatus = btn.dataset.status;
+        currentStatusLabel = btn.dataset.label;
+        renderMatches();
+      });
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', fetchMatches);
+    fetchMatches();
+  </script>
+
+</body>
+</html>
