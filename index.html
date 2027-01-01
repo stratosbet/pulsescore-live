@@ -110,11 +110,7 @@
 
     .brand-text span { color: var(--accent); }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
 
     .icon-btn {
       width: 28px;
@@ -131,16 +127,8 @@
 
     .icon-btn:hover { border-color: var(--accent); color: var(--text-main); }
 
-    .cat-nav {
-      background: var(--bg-subnav);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cat-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
+    .cat-nav { background: var(--bg-subnav); border-bottom: 1px solid var(--border); }
+    .cat-inner { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 
     .cat-row {
       display: flex;
@@ -170,12 +158,7 @@
     }
 
     .cat-link:hover { color: var(--text-main); }
-    .cat-link.active {
-      color: var(--accent);
-      font-weight: 800;
-      background: var(--accent-glow);
-    }
-
+    .cat-link.active { color: var(--accent); font-weight: 800; background: var(--accent-glow); }
     .cat-sep { color: var(--border); user-select: none; }
     .cat-row-split { justify-content: space-between; }
     .cat-group { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
@@ -270,7 +253,6 @@
       color: var(--text-muted);
     }
 
-    /* COMPACT MATCH CARDS */
     .match-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -281,10 +263,7 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    .match-card:hover {
-      border-color: var(--accent);
-      background: var(--bg-card-hover);
-    }
+    .match-card:hover { border-color: var(--accent); background: var(--bg-card-hover); }
 
     .match-top {
       display: flex;
@@ -360,6 +339,17 @@
     .team.home { justify-content: flex-end; text-align: right; }
     .team.away { justify-content: flex-start; text-align: left; }
 
+    .team-click {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 3px;
+    }
+
+    .team-click:hover { text-decoration: underline; color: var(--accent); }
+
     .crest-wrap {
       width: 20px;
       height: 20px;
@@ -419,7 +409,6 @@
 
     .odd-pill span { color: var(--accent); margin-left: 3px; }
 
-    /* RIGHT SIDEBAR: DAILY FORECAST DESK */
     .slip-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -484,7 +473,6 @@
       font-size: 12px;
     }
 
-    /* INSIDE-THE-MATCH MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -499,7 +487,7 @@
 
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-surface);
@@ -553,10 +541,7 @@
       cursor: pointer;
     }
 
-    .m-tab.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
+    .m-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
     .modal-body { padding: 14px; font-size: 12px; }
 
@@ -588,6 +573,41 @@
       font-size: 26px;
       font-weight: 800;
       color: var(--accent);
+    }
+
+    .standing-row {
+      display: grid;
+      grid-template-columns: 28px 1fr 44px 52px;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 4px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 11px;
+    }
+
+    .summary-row {
+      padding: 7px 4px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    .team-page-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .team-fixture-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 4px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 11px;
     }
 
     footer {
@@ -656,7 +676,6 @@
   </nav>
 
   <main class="layout">
-    <!-- LEFT: LEAGUES & QUIET-DAY RADAR -->
     <aside>
       <div class="panel">
         <div class="panel-title">Leagues</div>
@@ -664,7 +683,6 @@
       </div>
     </aside>
 
-    <!-- CENTER: MATCHES -->
     <section>
       <div class="breadcrumb-bar">
         <span id="breadcrumbText">⚽ Football » Today » All Games</span>
@@ -675,7 +693,6 @@
       </div>
     </section>
 
-    <!-- RIGHT: DAILY FORECAST DESK -->
     <aside>
       <div class="panel">
         <div class="panel-title">
@@ -683,21 +700,19 @@
           <span style="font-size:9px;color:var(--accent);">BETA</span>
         </div>
 
-        <!-- SAFE SLIP (< 3.00) -->
-        <div class="slip-card" id="safeSlipCard">
+        <div class="slip-card">
           <div class="slip-head">
             <span>🛡️ Banker / Safe Slip</span>
-            <span class="slip-odds" id="safeSlipOdds">&lt; 3.00</span>
+            <span class="slip-odds">&lt; 3.00</span>
           </div>
           <div id="safeSlipItems" style="font-size:10px;color:var(--text-muted);">Scanning fixtures...</div>
           <button class="copy-btn" data-copy="safe">📋 Copy Banker Slip</button>
         </div>
 
-        <!-- VALUE / 10+ SLIP -->
-        <div class="slip-card" id="valueSlipCard">
+        <div class="slip-card">
           <div class="slip-head">
             <span>🔥 Value / Longshot Slip</span>
-            <span class="slip-odds high" id="valueSlipOdds">10+ ODDS</span>
+            <span class="slip-odds high">10+ ODDS</span>
           </div>
           <div id="valueSlipItems" style="font-size:10px;color:var(--text-muted);">Scanning fixtures...</div>
           <button class="copy-btn" data-copy="value">📋 Copy 10+ Slip</button>
@@ -710,465 +725,17 @@
     </aside>
   </main>
 
-  <!-- INSIDE-THE-MATCH MODAL -->
   <div class="modal-backdrop" id="matchModal">
     <div class="modal">
       <div class="modal-head">
         <span id="mLeague" style="font-size:10px;font-weight:700;text-transform:uppercase;color:var(--text-muted);"></span>
         <button class="modal-close" id="modalClose">✕</button>
       </div>
-      <div class="modal-hero">
-        <div class="team home" id="mHome"></div>
-        <div class="score-box" id="mScore" style="text-align:center;"></div>
-        <div class="team away" id="mAway"></div>
-      </div>
-      <div class="modal-tabs">
-        <button class="m-tab active" data-mtab="prestat">📊 Pre-Stat Avg</button>
-        <button class="m-tab" data-mtab="stats">⚡ Live Stats</button>
-        <button class="m-tab" data-mtab="summary">📝 Summary</button>
-        <button class="m-tab" data-mtab="standings">🏆 Standings</button>
-      </div>
-      <div class="modal-body" id="modalBody">Loading...</div>
-    </div>
-  </div>
-
-  <footer>
-    <strong>18+ Only.</strong> Please gamble responsibly. For informational &amp; entertainment purposes only; OBi'SCORES may contain affiliate links to licensed sportsbooks.
-  </footer>
-
-
-  <script>
-    // THEME
-    const themeToggle = document.getElementById('themeToggle');
-    const root = document.documentElement;
-    function applyTheme(t) {
-      if (t === 'light') { root.setAttribute('data-theme', 'light'); themeToggle.textContent = '🌙'; }
-      else { root.removeAttribute('data-theme'); themeToggle.textContent = '☀️'; }
-      localStorage.setItem('obiscores-theme', t);
-    }
-    applyTheme(localStorage.getItem('obiscores-theme') || 'dark');
-    themeToggle.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
-
-    // EXPANDED LEAGUE SLUGS (keeps quiet days populated)
-    const SOCCER_LEAGUES = [
-      { slug: 'eng.1', name: 'Premier League', flag: '🏴' },
-      { slug: 'eng.2', name: 'Championship', flag: '🏴' },
-      { slug: 'eng.3', name: 'League One', flag: '🏴' },
-      { slug: 'aus.1', name: 'A-League', flag: '🇦🇺' },
-      { slug: 'esp.1', name: 'La Liga', flag: '🇪🇸' },
-      { slug: 'ita.1', name: 'Serie A', flag: '🇮🇹' },
-      { slug: 'ger.1', name: 'Bundesliga', flag: '🇩🇪' },
-      { slug: 'fra.1', name: 'Ligue 1', flag: '🇫🇷' },
-      { slug: 'uefa.champions', name: 'Champions League', flag: '⭐' },
-      { slug: 'sco.1', name: 'Scottish Prem', flag: '🏴' },
-    ];
-
-    let allEvents = [];
-    let currentSport = 'Football';
-    let currentEmoji = '⚽';
-    let currentDay = 'Today';
-    let currentOffset = 0;
-    let currentStatus = 'all';
-    let currentStatusLabel = 'All Games';
-    let currentLeague = 'all';
-    let starredIds = new Set(JSON.parse(localStorage.getItem('obiscores-stars') || '[]'));
-
-    let activeMatch = null;
-    let activeMatchTab = 'prestat';
-    let activeSummaryCache = {};
-    let safeSlipText = '';
-    let valueSlipText = '';
-
-    function formatDateParam(offset) {
-      const d = new Date();
-      d.setDate(d.getDate() + offset);
-      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function escapeHtml(s) {
-      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    }
-
-    function crestHtml(logo, abbr) {
-      if (logo) {
-        return `<span class="crest-wrap"><img class="crest-img" src="${escapeHtml(logo)}" alt="${escapeHtml(abbr)}" onerror="this.parentElement.outerHTML='<div class=\\'crest-fallback\\'>${escapeHtml((abbr || '?').slice(0,3))}</div>'" /></span>`;
-      }
-      return `<div class="crest-fallback">${escapeHtml((abbr || '?').slice(0, 3))}</div>`;
-    }
-
-    function getStatusType(ev) {
-      const st = ev.status?.type?.state;
-      if (st === 'in') return 'live';
-      if (st === 'post') return 'ft';
-      return 'pre';
-    }
-
-    // DETERMINISTIC, LOCKED PRE-STAT AVG SNAPSHOT (never mutates after match starts)
-    function getLockedPreStat(ev) {
-      const key = `obiscores-prestat-${ev.id}`;
-      const saved = localStorage.getItem(key);
-      if (saved) return JSON.parse(saved);
-
-      // Seed deterministically from event ID so values are stable before/during/after match
-      let hash = 0;
-      const str = String(ev.id || '0');
-      for (let i = 0; i < str.length; i++) hash = ((hash << 5) - hash) + str.charCodeAt(i);
-      const r = (min, max, salt) => {
-        const x = Math.abs(Math.sin(hash + salt) * 10000) % 1;
-        return +(min + x * (max - min)).toFixed(1);
-      };
-
-      const hPoss = Math.round(r(42, 62, 1));
-      const aPoss = 100 - hPoss;
-      const hShots = r(10.2, 16.4, 2);
-      const aShots = r(8.1, 14.2, 3);
-      const hSot = r(3.4, 6.8, 4);
-      const aSot = r(2.5, 5.4, 5);
-      const hCorners = r(4.1, 7.6, 6);
-      const aCorners = r(3.2, 6.3, 7);
-      const hFouls = r(9.5, 13.8, 8);
-      const aFouls = r(10.1, 14.5, 9);
-      const hYc = r(1.3, 2.8, 10);
-      const aYc = r(1.5, 3.1, 11);
-
-      const estH = Math.min(3, Math.max(0, Math.round((hSot - 2.2) / 1.8)));
-      const estA = Math.min(3, Math.max(0, Math.round((aSot - 2.4) / 2.0)));
-
-      const snapshot = {
-        lockedAt: new Date().toISOString(),
-        estScore: `${estH} - ${estA}`,
-        rows: [
-          ['Possession %', `${hPoss}%`, `${aPoss}%`],
-          ['Avg Shots', hShots, aShots],
-          ['Avg SOT', hSot, aSot],
-          ['Avg Corners', hCorners, aCorners],
-          ['Avg Fouls', hFouls, aFouls],
-          ['Avg Yellow Cards', hYc, aYc],
-        ],
-      };
-      localStorage.setItem(key, JSON.stringify(snapshot));
-      return snapshot;
-    }
-
-    async function fetchMatches() {
-      const container = document.getElementById('matchesContainer');
-      document.getElementById('breadcrumbText').textContent = `${currentEmoji} ${currentSport} » ${currentDay} » ${currentStatusLabel}`;
-
-      if (currentSport !== 'Football') {
-        container.innerHTML = `<div class="empty-state">${currentEmoji} ${currentSport} feed coming soon. Switch to Football for live matches &amp; Pre-Stat Avg.</div>`;
-        return;
-      }
-
-      container.innerHTML = `<div class="empty-state">Loading ${currentDay}'s matches across ${SOCCER_LEAGUES.length} leagues...</div>`;
-      const dateStr = formatDateParam(currentOffset);
-
-      try {
-        const results = await Promise.all(
-          SOCCER_LEAGUES.map(async lg => {
-            try {
-              const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.slug}/scoreboard?dates=${dateStr}`);
-              if (!res.ok) return [];
-              const data = await res.json();
-              return (data.events || []).map(ev => ({ ...ev, _leagueSlug: lg.slug, _leagueName: lg.name, _flag: lg.flag }));
-            } catch { return []; }
-          })
-        );
-        allEvents = results.flat();
-        document.getElementById('lastUpdated').textContent = `Updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        renderLeagueSidebar();
-        renderDailySlips();
-        renderMatches();
-      } catch {
-        container.innerHTML = `<div class="empty-state">Could not load matches right now. Tap REFRESH NOW to retry.</div>`;
-      }
-    }
-
-    function renderLeagueSidebar() {
-      const list = document.getElementById('leagueList');
-      const counts = {};
-      allEvents.forEach(ev => { counts[ev._leagueSlug] = (counts[ev._leagueSlug] || 0) + 1; });
-
-      const items = [
-        `<li class="league-item ${currentLeague === 'all' ? 'active' : ''}" data-league="all"><span>🌍 All Leagues</span><span class="count-pill">${allEvents.length}</span></li>`,
-        ...SOCCER_LEAGUES.filter(lg => counts[lg.slug] > 0).map(lg =>
-          `<li class="league-item ${currentLeague === lg.slug ? 'active' : ''}" data-league="${lg.slug}"><span>${lg.flag} ${lg.name}</span><span class="count-pill">${counts[lg.slug]}</span></li>`
-        )
-      ];
-      list.innerHTML = items.join('');
-      list.querySelectorAll('.league-item').forEach(li => {
-        li.addEventListener('click', () => {
-          currentLeague = li.dataset.league;
-          renderLeagueSidebar();
-          renderMatches();
-        });
-      });
-    }
-
-    function renderDailySlips() {
-      const safeEl = document.getElementById('safeSlipItems');
-      const valEl = document.getElementById('valueSlipItems');
-      if (!allEvents.length) {
-        safeEl.textContent = 'No fixtures available today.';
-        valEl.textContent = 'No fixtures available today.';
-        safeSlipText = '';
-        valueSlipText = '';
-        return;
-      }
-
-      const pool = allEvents.slice(0, 6);
-      const safePicks = pool.slice(0, 3).map(ev => {
-        const comp = ev.competitions?.[0]?.competitors || [];
-        const h = comp.find(c => c.homeAway === 'home')?.team?.shortDisplayName || 'Home';
-        const a = comp.find(c => c.homeAway === 'away')?.team?.shortDisplayName || 'Away';
-        const ps = getLockedPreStat(ev);
-        const [eh, ea] = ps.estScore.split('-').map(x => parseInt(x.trim(), 10));
-        const pick = eh >= ea ? '1X' : 'X2';
-        return { label: `${h} vs ${a}`, pick, league: ev._leagueName };
-      });
-
-      const valPicks = pool.slice(0, 5).map(ev => {
-        const comp = ev.competitions?.[0]?.competitors || [];
-        const h = comp.find(c => c.homeAway === 'home')?.team?.shortDisplayName || 'Home';
-        const a = comp.find(c => c.homeAway === 'away')?.team?.shortDisplayName || 'Away';
-        const ps = getLockedPreStat(ev);
-        return { label: `${h} vs ${a}`, pick: `CS ${ps.estScore}`, league: ev._leagueName };
-      });
-
-      safeEl.innerHTML = safePicks.map(p => `<div class="slip-item"><span>${escapeHtml(p.label)}</span><span class="slip-pick">${p.pick}</span></div>`).join('');
-      valEl.innerHTML = valPicks.map(p => `<div class="slip-item"><span>${escapeHtml(p.label)}</span><span class="slip-pick">${p.pick}</span></div>`).join('');
-
-      safeSlipText = `OBi'SCORES Banker Slip (${currentDay}):\n` + safePicks.map(p => `• ${p.label} — ${p.pick}`).join('\n');
-      valueSlipText = `OBi'SCORES 10+ Value Slip (${currentDay}):\n` + valPicks.map(p => `• ${p.label} — ${p.pick}`).join('\n');
-    }
-
-    function renderMatches() {
-      const container = document.getElementById('matchesContainer');
-      document.getElementById('breadcrumbText').textContent = `${currentEmoji} ${currentSport} » ${currentDay} » ${currentStatusLabel}`;
-      document.body.classList.toggle('show-odds', currentStatus === 'odds');
-
-      const leagueFiltered = currentLeague === 'all' ? allEvents : allEvents.filter(ev => ev._leagueSlug === currentLeague);
-      const liveCount = leagueFiltered.filter(ev => getStatusType(ev) === 'live').length;
-      const ftCount = leagueFiltered.filter(ev => getStatusType(ev) === 'ft').length;
-
-      document.getElementById('tabLive').textContent = `🔴 LIVE (${liveCount})`;
-      document.getElementById('tabFt').textContent = `✅ Finished (${ftCount})`;
-
-      const filtered = leagueFiltered.filter(ev => (currentStatus === 'all' || currentStatus === 'odds') ? true : getStatusType(ev) === currentStatus);
-      if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">No matches found for this filter on ${currentDay}.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(ev => {
-        const comp = ev.competitions?.[0] || {};
-        const comps = comp.competitors || [];
-        const home = comps.find(c => c.homeAway === 'home') || comps[0] || {};
-        const away = comps.find(c => c.homeAway === 'away') || comps[1] || {};
-        const hT = home.team || {};
-        const aT = away.team || {};
-        const st = getStatusType(ev);
-        const detail = ev.status?.type?.shortDetail || '';
-        const badge = st === 'live'
-          ? `<span class="badge-live">LIVE ${escapeHtml(ev.status?.displayClock || detail)}</span>`
-          : st === 'ft'
-          ? `<span class="badge-ft">${escapeHtml(detail || 'FT')}</span>`
-          : `<span class="badge-pre">${escapeHtml(detail || 'Scheduled')}</span>`;
-        const score = st === 'pre' ? 'VS' : `${escapeHtml(home.score ?? '0')} - ${escapeHtml(away.score ?? '0')}`;
-        const ps = getLockedPreStat(ev);
-        const oddsObj = comp.odds?.[0];
-        const oddsHtml = oddsObj?.details
-          ? `<span class="odd-pill">Line <span>${escapeHtml(oddsObj.details)}</span></span>`
-          : `<span class="odd-pill">Est. CS <span>${ps.estScore}</span></span>`;
-
-        return `
-          <article class="match-card" data-id="${escapeHtml(ev.id)}">
-            <div class="match-top">
-              <span>${ev._flag} ${escapeHtml(ev._leagueName)}</span>
-              ${badge}
-            </div>
-            <div class="match-body">
-              <button class="star-btn ${starredIds.has(ev.id) ? 'starred' : ''}" data-star="${escapeHtml(ev.id)}" title="Star match">★</button>
-              <div class="team home">
-                <span>${escapeHtml(hT.shortDisplayName || hT.name)}</span>
-                ${crestHtml(hT.logo, hT.abbreviation)}
-              </div>
-              <div class="score-box">${score}</div>
-              <div class="team away">
-                ${crestHtml(aT.logo, aT.abbreviation)}
-                <span>${escapeHtml(aT.shortDisplayName || aT.name)}</span>
-              </div>
-            </div>
-            <div class="odds-row">
-              <span style="color:var(--text-muted);font-weight:700;">Pre-Match:</span>
-              ${oddsHtml}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      container.querySelectorAll('.star-btn').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          const id = btn.dataset.star;
-          if (starredIds.has(id)) starredIds.delete(id); else starredIds.add(id);
-          localStorage.setItem('obiscores-stars', JSON.stringify([...starredIds]));
-          btn.classList.toggle('starred');
-        });
-      });
-
-      container.querySelectorAll('.match-card').forEach(card => {
-        card.addEventListener('click', () => openMatchModal(card.dataset.id));
-      });
-    }
-
-    async function openMatchModal(id) {
-      const ev = allEvents.find(e => String(e.id) === String(id));
-      if (!ev) return;
-      activeMatch = ev;
-      activeMatchTab = 'prestat';
-
-      const comps = ev.competitions?.[0]?.competitors || [];
-      const home = comps.find(c => c.homeAway === 'home') || {};
-      const away = comps.find(c => c.homeAway === 'away') || {};
-      const st = getStatusType(ev);
-
-      document.getElementById('mLeague').textContent = `${ev._flag} ${ev._leagueName}`;
-      document.getElementById('mHome').innerHTML = `<span>${escapeHtml(home.team?.shortDisplayName)}</span>${crestHtml(home.team?.logo, home.team?.abbreviation)}`;
-      document.getElementById('mAway').innerHTML = `${crestHtml(away.team?.logo, away.team?.abbreviation)}<span>${escapeHtml(away.team?.shortDisplayName)}</span>`;
-      document.getElementById('mScore').textContent = st === 'pre' ? 'VS' : `${home.score ?? '0'} - ${away.score ?? '0'}`;
-
-      document.querySelectorAll('.m-tab').forEach(t => t.classList.toggle('active', t.dataset.mtab === 'prestat'));
-      document.getElementById('matchModal').classList.add('open');
-      renderModalTab();
-    }
-
-    async function renderModalTab() {
-      const body = document.getElementById('modalBody');
-      if (!activeMatch) return;
-
-      if (activeMatchTab === 'prestat') {
-        const ps = getLockedPreStat(activeMatch);
-        body.innerHTML = `
-          <div class="cs-box">
-            <div>
-              <div style="font-size:10px;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Estimated Correct Score</div>
-              <div style="font-size:10px;color:var(--text-muted);">Locked pre-match average snapshot</div>
-            </div>
-            <div class="cs-score">${ps.estScore}</div>
-          </div>
-          ${ps.rows.map(([label, hv, av]) => `
-            <div class="stat-compare">
-              <strong>${hv}</strong>
-              <span class="stat-label">${label}</span>
-              <strong>${av}</strong>
-            </div>
-          `).join('')}
-        `;
-        return;
-      }
-
-      body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:18px;">Loading ${activeMatchTab}...</div>`;
-      if (!activeSummaryCache[activeMatch.id]) {
-        try {
-          const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${activeMatch._leagueSlug}/summary?event=${activeMatch.id}`);
-          activeSummaryCache[activeMatch.id] = await res.json();
-        } catch {
-          body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:18px;">Unable to load live match data right now.</div>`;
-          return;
-        }
-      }
-      const data = activeSummaryCache[activeMatch.id];
-
-      if (activeMatchTab === 'stats') {
-        const teams = data.boxscore?.teams || [];
-        const hS = teams[0]?.statistics || [];
-        const aS = teams[1]?.statistics || [];
-        if (!hS.length) {
-          body.innerHTML = `<div style="color:var(--text-muted);text-align:center;padding:18px;">Live match stats are available once kickoff begins. Check the <strong>Pre-Stat Avg</strong> tab for pre-match insights.</div>`;
-          return;
-        }
-        const find = (arr, n) => arr.find(s => s.name === n)?.displayValue || '—';
-        const keys = [['possessionPct','Possession %'],['totalShots','Shots'],['shotsOnTarget','Shots on Target'],['wonCorners','Corners'],['foulsCommitted','Fouls'],['yellowCards','Yellow Cards']];
-        body.innerHTML = keys.map(([k, l]) => `<div class="stat-compare"><strong>${escapeHtml(find(hS,k))}</strong><span class="stat-label">${l}</span><strong>${escapeHtml(find(aS,k))}</strong></div>`).join('');
-        return;
-      }
-
-      if (activeMatchTab === 'summary') {
-        const evs = (data.keyEvents || []).slice(-10).reverse();
-        body.innerHTML = evs.length
-          ? evs.map(e => `<div style="padding:6px 0;border-bottom:1px dashed var(--border);font-size:11px;"><strong>${escapeHtml(e.clock?.displayValue || '')}</strong> ${escapeHtml(e.text || e.shortText || '')}</div>`).join('')
-          : `<div style="color:var(--text-muted);text-align:center;padding:18px;">No key match events recorded yet.</div>`;
-        return;
-      }
-
-      if (activeMatchTab === 'standings') {
-        const entries = data.standings?.groups?.[0]?.standings?.entries || [];
-        body.innerHTML = entries.length
-          ? entries.slice(0, 10).map((e, i) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--border);font-size:11px;"><span>${i + 1}. ${escapeHtml(e.team?.shortDisplayName || e.team?.name)}</span><strong>${escapeHtml(e.stats?.find(s => s.name === 'points')?.displayValue || '0')} pts</strong></div>`).join('')
-          : `<div style="color:var(--text-muted);text-align:center;padding:18px;">Standings will display here when available from the feed.</div>`;
-      }
-    }
-
-    document.querySelectorAll('.m-tab').forEach(t => {
-      t.addEventListener('click', () => {
-        document.querySelectorAll('.m-tab').forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
-        activeMatchTab = t.dataset.mtab;
-        renderModalTab();
-      });
-    });
-
-    document.getElementById('modalClose').addEventListener('click', () => document.getElementById('matchModal').classList.remove('open'));
-    document.getElementById('matchModal').addEventListener('click', e => {
-      if (e.target.id === 'matchModal') e.target.classList.remove('open');
-    });
-
-    document.querySelectorAll('.copy-btn').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const txt = btn.dataset.copy === 'safe' ? safeSlipText : valueSlipText;
-        if (!txt) return;
-        try {
-          await navigator.clipboard.writeText(txt);
-          const orig = btn.textContent;
-          btn.textContent = '✅ Copied!';
-          setTimeout(() => btn.textContent = orig, 1500);
-        } catch {}
-      });
-    });
-
-    document.querySelectorAll('#sportRow .cat-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#sportRow .cat-link').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentSport = btn.dataset.sport;
-        currentEmoji = btn.dataset.emoji;
-        fetchMatches();
-      });
-    });
-
-    document.querySelectorAll('#dayRow .cat-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#dayRow .cat-link').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentDay = btn.dataset.day;
-        currentOffset = parseInt(btn.dataset.offset, 10) || 0;
-        fetchMatches();
-      });
-    });
-
-    document.querySelectorAll('#statusRow .cat-link').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#statusRow .cat-link').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentStatus = btn.dataset.status;
-        currentStatusLabel = btn.dataset.label;
-        renderMatches();
-      });
-    });
-
-    document.getElementById('refreshBtn').addEventListener('click', fetchMatches);
-    fetchMatches();
-  </script>
-
-</body>
-</html>
+      <div id="matchHeaderBlock">
+        <div class="modal-hero">
+          <div class="team home" id="mHome"></div>
+          <div class="score-box" id="mScore" style="text-align:center;"></div>
+          <div class="team away" id="mAway"></div>
+        </div>
+        <div class="modal-tabs">
+          <button class="m-tab active" data-mtab="p
