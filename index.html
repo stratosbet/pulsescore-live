@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OBi'SCORES — All Sports Live</title>
+  <title>OBi'SCORES — Dynamic ESPN Live Scores</title>
   <style>
     :root,
     [data-theme="dark"] {
@@ -105,30 +105,30 @@
     .refresh-btn { background-color: var(--bg-pill); border: 1px solid var(--border); color: var(--text-primary); padding: 5px 11px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: 0.4px; white-space: nowrap; }
     .refresh-btn:hover { border-color: var(--accent); }
 
-    .container { max-width: 1320px; margin: 16px auto; padding: 0 18px 40px; display: grid; grid-template-columns: 230px 1fr 250px; gap: 16px; align-items: start; }
+    .container { max-width: 1320px; margin: 16px auto; padding: 0 18px 40px; display: grid; grid-template-columns: 240px 1fr 240px; gap: 16px; align-items: start; }
     .panel { background-color: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
     .panel-title { font-size: 11px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-secondary); padding: 10px 14px; border-bottom: 1px solid var(--border); background-color: var(--bg-card-header); }
-    .league-list { list-style: none; max-height: 600px; overflow-y: auto; }
+    .league-list { list-style: none; max-height: 620px; overflow-y: auto; }
     .league-btn { width: 100%; padding: 9px 14px; background: transparent; border: none; border-left: 3px solid transparent; border-bottom: 1px solid var(--border); color: var(--text-primary); font-size: 12px; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .league-btn:last-child { border-bottom: none; }
     .league-btn:hover, .league-btn.active { background-color: var(--bg-card-hover); border-left-color: var(--accent); }
     .league-count { font-size: 10px; color: var(--text-muted); font-weight: 700; background: var(--bg-pill); padding: 1px 6px; border-radius: 10px; }
 
-    .section-banner { background-color: var(--banner-green); color: #ffffff; border-radius: 7px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; }
-    .updated-time { font-size: 11px; font-weight: 600; opacity: 0.92; }
+    .section-banner { background-color: var(--banner-green); color: #ffffff; border-radius: 7px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; gap: 10px; }
+    .updated-time { font-size: 11px; font-weight: 600; opacity: 0.92; white-space: nowrap; }
 
     .match-group { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
     .match-group-header { background-color: var(--bg-card-header); border-bottom: 1px solid var(--border); padding: 8px 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center; }
 
-    .match-row { padding: 13px 16px; border-bottom: 1px solid var(--border); transition: background-color 0.15s ease; cursor: pointer; }
+    .match-row { padding: 12px 16px; border-bottom: 1px solid var(--border); transition: background-color 0.15s ease; cursor: pointer; }
     .match-row:last-child { border-bottom: none; }
     .match-row:hover { background-color: var(--bg-card-hover); }
     .match-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
     .team { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; }
     .team.home { justify-content: flex-end; text-align: right; }
     .team.away { justify-content: flex-start; text-align: left; }
-    .team-logo { width: 26px; height: 26px; object-fit: contain; flex-shrink: 0; }
-    .team-fallback { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-pill); border: 1px solid var(--border); color: var(--text-secondary); display: grid; place-items: center; font-size: 9px; font-weight: 800; flex-shrink: 0; }
+    .team-logo { width: 25px; height: 25px; object-fit: contain; flex-shrink: 0; }
+    .team-fallback { width: 25px; height: 25px; border-radius: 50%; background: var(--bg-pill); border: 1px solid var(--border); color: var(--text-secondary); display: grid; place-items: center; font-size: 9px; font-weight: 800; flex-shrink: 0; }
     .score-box { min-width: 78px; text-align: center; font-size: 18px; font-weight: 900; letter-spacing: 1px; }
     .score-box.pre { font-size: 12px; color: var(--text-secondary); font-weight: 800; }
 
@@ -141,8 +141,7 @@
     .snapshot-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 12px; }
     .snapshot-row:last-child { border-bottom: none; }
     .snapshot-val { font-weight: 800; color: var(--accent); }
-
-    .status-box { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 30px 18px; text-align: center; color: var(--text-secondary); font-size: 13px; }
+    .status-box { background-color: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 28px 18px; text-align: center; color: var(--text-secondary); font-size: 13px; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 1000; }
     .modal-backdrop.open { display: flex; }
@@ -206,25 +205,18 @@
   </header>
 
   <nav class="nav-bar">
-    <!-- Row 1: All ESPN Sports -->
+    <!-- Row 1: Dynamically discovered ESPN sports (A-Z) -->
     <div class="nav-row" id="sportsRow">
-      <button class="nav-pill active" data-sport="all">🌍 All Sports</button>
-      <button class="nav-pill" data-sport="football">⚽ Football</button>
-      <button class="nav-pill" data-sport="basketball">🏀 Basketball</button>
-      <button class="nav-pill" data-sport="hockey">🏒 Hockey</button>
-      <button class="nav-pill" data-sport="tennis">🎾 Tennis</button>
-      <button class="nav-pill" data-sport="baseball">⚾ Baseball</button>
-      <button class="nav-pill" data-sport="amfootball">🏈 Am. Football</button>
-      <button class="nav-pill" data-sport="rugby">🏉 Rugby Union</button>
+      <button class="nav-pill active" data-sport="all">Discovering ESPN Sports...</button>
     </div>
 
     <!-- Row 2: Dates + 7-Day Previous Days Dropdown -->
     <div class="nav-row date-row" id="datesRow">
-      <button class="nav-pill active" data-day="0">📅 Today</button>
-      <button class="nav-pill" data-day="-1">⬅️ Yesterday</button>
-      <button class="nav-pill" data-day="1">➡️ Tomorrow</button>
+      <button class="nav-pill active" data-day="0">Today</button>
+      <button class="nav-pill" data-day="-1">Yesterday</button>
+      <button class="nav-pill" data-day="1">Tomorrow</button>
       <div class="dropdown-wrap">
-        <button class="nav-pill" id="prevDaysBtn">🗓️ Previous Days ▾</button>
+        <button class="nav-pill" id="prevDaysBtn">Previous Days ▾</button>
         <div class="dropdown-menu" id="prevDaysMenu"></div>
       </div>
     </div>
@@ -232,18 +224,18 @@
     <!-- Row 3: Status Filters + Refresh -->
     <div class="nav-row">
       <div class="nav-group" id="filtersRow">
-        <button class="nav-pill active" data-filter="all">🏆 All Games</button>
-        <button class="nav-pill" data-filter="live">🔴 LIVE (<span id="liveCount">0</span>)</button>
-        <button class="nav-pill" data-filter="finished">✅ Finished (<span id="finishedCount">0</span>)</button>
-        <button class="nav-pill" data-filter="odds">💰 Odds</button>
+        <button class="nav-pill active" data-filter="all">All Games</button>
+        <button class="nav-pill" data-filter="live">LIVE (<span id="liveCount">0</span>)</button>
+        <button class="nav-pill" data-filter="finished">Finished (<span id="finishedCount">0</span>)</button>
+        <button class="nav-pill" data-filter="odds">Odds</button>
       </div>
-      <button class="refresh-btn" id="refreshBtn">🔄 REFRESH NOW</button>
+      <button class="refresh-btn" id="refreshBtn">REFRESH NOW</button>
     </div>
   </nav>
 
   <main class="container">
     <aside class="panel">
-      <div class="panel-title">Leagues</div>
+      <div class="panel-title">Leagues (A–Z)</div>
       <ul class="league-list" id="leagueList">
         <li><button class="league-btn active" data-league="all">All Leagues</button></li>
       </ul>
@@ -251,21 +243,22 @@
 
     <section>
       <div class="section-banner">
-        <span id="bannerTitle">🌍 All Sports » Today » All Games</span>
+        <span id="bannerTitle">Discovering ESPN catalog...</span>
         <span class="updated-time" id="updatedTime">Loading...</span>
       </div>
       <div id="matchesContainer">
-        <div class="status-box">Pulling every available live game from ESPN...</div>
+        <div class="status-box">Discovering all available sports and leagues directly from ESPN...</div>
       </div>
     </section>
 
     <aside class="panel">
-      <div class="panel-title">ESPN Feed Snapshot</div>
+      <div class="panel-title">Discovery Snapshot</div>
+      <div class="snapshot-row"><span>Sports Found</span><span class="snapshot-val" id="snapSports">0</span></div>
+      <div class="snapshot-row"><span>Leagues Found</span><span class="snapshot-val" id="snapLeagues">0</span></div>
       <div class="snapshot-row"><span>Total Matches</span><span class="snapshot-val" id="snapTotal">0</span></div>
       <div class="snapshot-row"><span>Live Now</span><span class="snapshot-val" id="snapLive">0</span></div>
       <div class="snapshot-row"><span>Finished</span><span class="snapshot-val" id="snapFinished">0</span></div>
       <div class="snapshot-row"><span>Upcoming</span><span class="snapshot-val" id="snapUpcoming">0</span></div>
-      <div class="snapshot-row"><span>With Market Lines</span><span class="snapshot-val" id="snapOdds">0</span></div>
     </aside>
   </main>
 
@@ -277,10 +270,10 @@
       </div>
       <div class="modal-matchup" id="modalMatchup"></div>
       <div class="modal-tabs">
-        <button class="modal-tab active" data-tab="prestat">📊 Pre-Stat<br>Avg</button>
-        <button class="modal-tab" data-tab="stats">⚡ Live Stats</button>
-        <button class="modal-tab" data-tab="summary">📝 Summary</button>
-        <button class="modal-tab" data-tab="standings">🏆 Standings</button>
+        <button class="modal-tab active" data-tab="prestat">Pre-Stat<br>Avg</button>
+        <button class="modal-tab" data-tab="stats">Live Stats</button>
+        <button class="modal-tab" data-tab="summary">Summary</button>
+        <button class="modal-tab" data-tab="standings">Standings</button>
       </div>
       <div class="modal-body" id="modalBody">
         <div class="status-box">Loading real match data from ESPN...</div>
@@ -289,12 +282,564 @@
   </div>
 
   <script>
-    // Complete keyless ESPN v2 scoreboard endpoints
-    const ESPN_FEEDS = [
-      { sport: "football",   label: "⚽ Soccer",         url: "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard",                 summary: "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary" },
-      { sport: "basketball", label: "🏀 NBA",            url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard",             summary: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary" },
-      { sport: "basketball", label: "🏀 WNBA",           url: "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard",            summary: "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary" },
-      { sport: "basketball", label: "🏀 Men's CBB",      url: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard", summary: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary" },
-      { sport: "basketball", label: "🏀 Women's CBB",    url: "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/scoreboard", summary: "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/summary" },
-      { sport: "hockey",     label: "🏒 NHL",            url: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard",                 summary: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary" },
-      { sport: "tennis",     label: "🎾 ATP",            url: "https://site.api.espn.com/apis/site/v2/sports/tennis
+    const CORE_ROOT = "https://sports.core.api.espn.com/v2/sports?limit=100";
+    const SITE_BASE = "https://site.api.espn.com/apis/site/v2/sports";
+    const CATALOG_CACHE_KEY = "obiscores_espn_catalog_v1";
+
+    let catalog = []; // [{ sportSlug, sportName, leagues: [{ slug, label }] }]
+    let currentSport = "all";
+    let currentDateStr = getDateParam(0);
+    let currentDayLabel = "Today";
+    let currentFilter = "all";
+    let currentLeague = "all";
+    let allGames = [];
+    let activeFetchId = 0;
+
+    let selectedGame = null;
+    let selectedSummary = null;
+    let activeModalTab = "prestat";
+
+    const sportsRow = document.getElementById("sportsRow");
+    const matchesContainer = document.getElementById("matchesContainer");
+    const leagueList = document.getElementById("leagueList");
+    const bannerTitle = document.getElementById("bannerTitle");
+    const updatedTime = document.getElementById("updatedTime");
+
+    function getDateParam(offset) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatSlug(slug) {
+      return slug.replace(/[-_.]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function extractSlugFromRef(refUrl, marker) {
+      if (!refUrl) return null;
+      const idx = refUrl.indexOf(marker);
+      if (idx === -1) return null;
+      const after = refUrl.slice(idx + marker.length).split(/[/?]/)[0];
+      return after || null;
+    }
+
+    function buildPreviousDaysDropdown() {
+      const menu = document.getElementById("prevDaysMenu");
+      const items = [];
+      for (let i = 1; i <= 7; i++) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const param = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+        const label = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        const sub = i === 1 ? "Yesterday" : `${i} days ago`;
+        items.push(`<button class="dropdown-item" data-date="${param}" data-label="${label}"><span>${label}</span><span style="font-size:10px;opacity:0.7;">${sub}</span></button>`);
+      }
+      menu.innerHTML = items.join("");
+      menu.querySelectorAll(".dropdown-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          document.querySelectorAll("#datesRow .nav-pill").forEach((b) => b.classList.remove("active"));
+          document.getElementById("prevDaysBtn").classList.add("active");
+          menu.querySelectorAll(".dropdown-item").forEach((x) => x.classList.remove("active"));
+          item.classList.add("active");
+          currentDateStr = item.dataset.date;
+          currentDayLabel = item.dataset.label;
+          menu.classList.remove("open");
+          loadAllSelectedGames();
+        });
+      });
+    }
+
+    // Dynamic discovery of EVERY sport & league exposed by ESPN Core API (no hardcoded lists)
+    async function discoverEspnCatalog() {
+      const cached = sessionStorage.getItem(CATALOG_CACHE_KEY);
+      if (cached) {
+        try {
+          catalog = JSON.parse(cached);
+          renderSportsBar();
+          loadAllSelectedGames();
+          return;
+        } catch (e) {}
+      }
+
+      try {
+        const sportsRes = await fetch(CORE_ROOT);
+        const sportsData = await sportsRes.json();
+        const sportRefs = (sportsData.items || []).map((i) => i.$ref).filter(Boolean);
+        const sportSlugs = [...new Set(sportRefs.map((r) => extractSlugFromRef(r, "/sports/")).filter(Boolean))];
+
+        const discovered = await Promise.all(
+          sportSlugs.map(async (sportSlug) => {
+            try {
+              const lRes = await fetch(`https://sports.core.api.espn.com/v2/sports/${sportSlug}/leagues?limit=1000`);
+              if (!lRes.ok) return null;
+              const lData = await lRes.json();
+              const leagueRefs = (lData.items || []).map((i) => i.$ref).filter(Boolean);
+              const leagueSlugs = [...new Set(leagueRefs.map((r) => extractSlugFromRef(r, "/leagues/")).filter(Boolean))];
+              if (!leagueSlugs.length) return null;
+
+              return {
+                sportSlug,
+                sportName: formatSlug(sportSlug),
+                leagues: leagueSlugs
+                  .map((slug) => ({ slug, label: `${formatSlug(sportSlug)} • ${formatSlug(slug)}` }))
+                  .sort((a, b) => a.label.localeCompare(b.label))
+              };
+            } catch (e) {
+              return null;
+            }
+          })
+        );
+
+        catalog = discovered.filter(Boolean).sort((a, b) => a.sportName.localeCompare(b.sportName));
+        sessionStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify(catalog));
+      } catch (e) {
+        catalog = [];
+      }
+
+      renderSportsBar();
+      loadAllSelectedGames();
+    }
+
+    function renderSportsBar() {
+      const totalLeagues = catalog.reduce((sum, s) => sum + s.leagues.length, 0);
+      document.getElementById("snapSports").textContent = catalog.length;
+      document.getElementById("snapLeagues").textContent = totalLeagues;
+
+      const pills = [
+        `<button class="nav-pill ${currentSport === "all" ? "active" : ""}" data-sport="all">All Sports</button>`,
+        ...catalog.map((s) => `<button class="nav-pill ${currentSport === s.sportSlug ? "active" : ""}" data-sport="${s.sportSlug}">${s.sportName}</button>`)
+      ];
+      sportsRow.innerHTML = pills.join("");
+
+      sportsRow.querySelectorAll(".nav-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sportsRow.querySelectorAll(".nav-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentSport = btn.dataset.sport;
+          currentLeague = "all";
+          loadAllSelectedGames();
+        });
+      });
+    }
+
+    function logoHtml(src, abbr) {
+      if (src) {
+        return `<img class="team-logo" src="${src}" alt="${abbr}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><span class="team-fallback" style="display:none;">${abbr}</span>`;
+      }
+      return `<span class="team-fallback">${abbr}</span>`;
+    }
+
+    // Zero-baseline real expected score engine (H2H + O/U + Spread + Live Score only)
+    function computeRealExpectedScore(game, summary = null) {
+      const factors = [];
+
+      let h2hH = 0, h2hA = 0, h2hN = 0;
+      const series = (summary && Array.isArray(summary.seasonseries)) ? summary.seasonseries : [];
+      series.forEach((ser) => {
+        (ser.events || []).forEach((ev) => {
+          const comp = ev.competitions && ev.competitions[0];
+          if (!comp || !Array.isArray(comp.competitors)) return;
+          const h = comp.competitors.find((c) => c.team && c.team.abbreviation === game.homeShort);
+          const a = comp.competitors.find((c) => c.team && c.team.abbreviation === game.awayShort);
+          if (h && a && h.score !== "" && a.score !== "" && h.score !== undefined && a.score !== undefined) {
+            h2hH += Number(h.score);
+            h2hA += Number(a.score);
+            h2hN++;
+          }
+        });
+      });
+      if (h2hN > 0) {
+        factors.push({ home: h2hH / h2hN, away: h2hA / h2hN, weight: 0.45, source: `H2H (${h2hN})` });
+      }
+
+      const oddsObj = (summary && summary.pickcenter && summary.pickcenter[0]) || (summary && summary.odds && summary.odds[0]) || {};
+      const ou = parseFloat(game.overUnder || oddsObj.overUnder);
+      const spread = parseFloat(game.spread || oddsObj.spread);
+      if (!isNaN(ou) && ou > 0) {
+        const diff = !isNaN(spread) ? -spread : 0;
+        factors.push({ home: Math.max(0, (ou + diff) / 2), away: Math.max(0, (ou - diff) / 2), weight: 0.55, source: `O/U ${ou}` });
+      }
+
+      if (!factors.length) {
+        return { available: false, scoreStr: "—", chipStr: "Pending Data", label: "INSUFFICIENT REAL DATA", sourcesText: "No H2H or O/U line published by ESPN yet." };
+      }
+
+      const wSum = factors.reduce((s, f) => s + f.weight, 0);
+      let expH = factors.reduce((s, f) => s + f.home * f.weight, 0) / wSum;
+      let expA = factors.reduce((s, f) => s + f.away * f.weight, 0) / wSum;
+
+      if (game.state === "in") {
+        const hs = Number(game.homeScore) || 0;
+        const as = Number(game.awayScore) || 0;
+        expH = Math.max(hs, (hs + expH) / 2);
+        expA = Math.max(as, (as + expA) / 2);
+        factors.push({ source: "Live Score" });
+      }
+
+      const scoreStr = `${Math.round(expH)} - ${Math.round(expA)}`;
+      return { available: true, scoreStr, chipStr: `Exp: ${scoreStr}`, label: "ESTIMATED CORRECT SCORE", sourcesText: `Real sources: ${factors.map((f) => f.source).join(" + ")}` };
+    }
+
+    async function loadAllSelectedGames() {
+      const fetchId = ++activeFetchId;
+      allGames = [];
+      updateBanner();
+      updateCounts();
+      renderLeagues();
+
+      const targets = [];
+      const sportsToScan = currentSport === "all" ? catalog : catalog.filter((s) => s.sportSlug === currentSport);
+      sportsToScan.forEach((s) => {
+        s.leagues.forEach((l) => targets.push({ sportSlug: s.sportSlug, sportName: s.sportName, leagueSlug: l.slug, leagueLabel: l.label }));
+      });
+
+      if (!targets.length) {
+        matchesContainer.innerHTML = `<div class="status-box">No ESPN leagues discovered. Click REFRESH NOW to retry.</div>`;
+        return;
+      }
+
+      matchesContainer.innerHTML = `<div class="status-box">Scanning ${targets.length} ESPN league endpoints for ${currentDayLabel}...</div>`;
+
+      const seenIds = new Set();
+      const BATCH_SIZE = 12;
+
+      for (let i = 0; i < targets.length; i += BATCH_SIZE) {
+        if (fetchId !== activeFetchId) return; // cancelled by newer click
+        const batch = targets.slice(i, i + BATCH_SIZE);
+
+        updatedTime.textContent = `Scanning ${Math.min(i + BATCH_SIZE, targets.length)} / ${targets.length} leagues`;
+
+        await Promise.allSettled(
+          batch.map(async (t) => {
+            const url = `${SITE_BASE}/${t.sportSlug}/${t.leagueSlug}/scoreboard?dates=${currentDateStr}&limit=1000`;
+            const res = await fetch(url);
+            if (!res.ok) return;
+            const data = await res.json();
+            const events = Array.isArray(data.events) ? data.events : [];
+            const apiLeagueName = (data.leagues && data.leagues[0] && data.leagues[0].name) || formatSlug(t.leagueSlug);
+            const fullLeagueLabel = `${t.sportName} • ${apiLeagueName}`;
+events.forEach((ev) => {
+              const uniqueKey = `${t.sportSlug}:${t.leagueSlug}:${ev.id}`;
+              if (seenIds.has(uniqueKey)) return;
+              const comp = ev.competitions && ev.competitions[0];
+              if (!comp || !Array.isArray(comp.competitors) || comp.competitors.length < 2) return;
+              seenIds.add(uniqueKey);
+
+              const home = comp.competitors.find((c) => c.homeAway === "home") || comp.competitors[0];
+              const away = comp.competitors.find((c) => c.homeAway === "away") || comp.competitors[1];
+              const statusType = (ev.status && ev.status.type) || {};
+              const oddsObj = (comp.odds && comp.odds[0]) || {};
+
+              const gameObj = {
+                id: ev.id,
+                sportSlug: t.sportSlug,
+                leagueSlug: t.leagueSlug,
+                summaryBase: `${SITE_BASE}/${t.sportSlug}/${t.leagueSlug}/summary`,
+                league: fullLeagueLabel,
+                dateIso: ev.date || "",
+                state: statusType.state || "pre",
+                statusDetail: statusType.shortDetail || statusType.description || "",
+                homeName: home.team ? home.team.displayName : (home.athlete ? home.athlete.displayName : "Home"),
+                homeShort: home.team ? home.team.abbreviation : "HME",
+                homeLogo: (home.team && home.team.logo) || "",
+                homeScore: home.score ?? "",
+                homeRecord: (home.records && home.records[0] && home.records[0].summary) || "",
+                awayName: away.team ? away.team.displayName : (away.athlete ? away.athlete.displayName : "Away"),
+                awayShort: away.team ? away.team.abbreviation : "AWY",
+                awayLogo: (away.team && away.team.logo) || "",
+                awayScore: away.score ?? "",
+                awayRecord: (away.records && away.records[0] && away.records[0].summary) || "",
+                oddsDetails: oddsObj.details || "",
+                overUnder: oddsObj.overUnder || "",
+                spread: oddsObj.spread ?? ""
+              };
+              gameObj.forecast = computeRealExpectedScore(gameObj);
+              allGames.push(gameObj);
+            });
+          })
+        );
+
+        if (allGames.length) {
+          updateCounts();
+          renderLeagues();
+          renderMatches();
+        }
+      }
+
+      if (fetchId !== activeFetchId) return;
+      updateCounts();
+      renderLeagues();
+      renderMatches();
+      updatedTime.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    function updateBanner() {
+      const sObj = catalog.find((s) => s.sportSlug === currentSport);
+      const sName = currentSport === "all" ? "All Sports" : (sObj ? sObj.sportName : currentSport);
+      const fLabel = currentFilter === "live" ? "LIVE" : currentFilter === "finished" ? "Finished" : currentFilter === "odds" ? "Odds" : "All Games";
+      bannerTitle.textContent = `${sName} » ${currentDayLabel} » ${fLabel}`;
+    }
+
+    function updateCounts() {
+      const live = allGames.filter((g) => g.state === "in").length;
+      const fin = allGames.filter((g) => g.state === "post").length;
+      const up = allGames.filter((g) => g.state === "pre").length;
+      document.getElementById("liveCount").textContent = live;
+      document.getElementById("finishedCount").textContent = fin;
+      document.getElementById("snapTotal").textContent = allGames.length;
+      document.getElementById("snapLive").textContent = live;
+      document.getElementById("snapFinished").textContent = fin;
+      document.getElementById("snapUpcoming").textContent = up;
+    }
+
+    // Strict A-Z Alphabetical League List
+    function renderLeagues() {
+      const counts = {};
+      allGames.forEach((g) => { counts[g.league] = (counts[g.league] || 0) + 1; });
+
+      const sortedLeagues = Object.entries(counts).sort((a, b) => a[0].localeCompare(b[0]));
+
+      const items = sortedLeagues.map(([name, count]) => `
+        <li><button class="league-btn ${currentLeague === name ? "active" : ""}" data-league="${name}">
+          <span>${name}</span><span class="league-count">${count}</span>
+        </button></li>`).join("");
+
+      leagueList.innerHTML = `
+        <li><button class="league-btn ${currentLeague === "all" ? "active" : ""}" data-league="all">
+          <span>All Leagues</span><span class="league-count">${allGames.length}</span>
+        </button></li>${items}`;
+
+      leagueList.querySelectorAll(".league-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentLeague = btn.dataset.league;
+          renderLeagues();
+          renderMatches();
+        });
+      });
+    }
+
+    // Strict A-Z Alphabetical Leagues & Teams, then chronologically by time
+    function renderMatches() {
+      updateBanner();
+      const filtered = allGames.filter((g) => {
+        if (currentLeague !== "all" && g.league !== currentLeague) return false;
+        if (currentFilter === "live" && g.state !== "in") return false;
+        if (currentFilter === "finished" && g.state !== "post") return false;
+        if (currentFilter === "odds" && !g.oddsDetails && !g.overUnder) return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        matchesContainer.innerHTML = `<div class="status-box">No ESPN games returned for this filter/date.</div>`;
+        return;
+      }
+
+      const groups = {};
+      filtered.forEach((g) => { if (!groups[g.league]) groups[g.league] = []; groups[g.league].push(g); });
+
+      const sortedLeagueNames = Object.keys(groups).sort((a, b) => a.localeCompare(b));
+
+      matchesContainer.innerHTML = sortedLeagueNames.map((league) => {
+        const games = groups[league].sort((a, b) => {
+          const teamCmp = a.homeName.localeCompare(b.homeName);
+          if (teamCmp !== 0) return teamCmp;
+          return (a.dateIso || "").localeCompare(b.dateIso || "");
+        });
+
+        return `
+          <div class="match-group">
+            <div class="match-group-header"><span>${league}</span><span>${games.length}</span></div>
+            ${games.map((g) => {
+              const isPre = g.state === "pre";
+              const badge = g.state === "in"
+                ? `<span class="badge-live">LIVE ${g.statusDetail}</span>`
+                : g.state === "post"
+                ? `<span class="badge-ft">${g.statusDetail || "FT"}</span>`
+                : `<span>${g.statusDetail}</span>`;
+              return `
+                <div class="match-row" data-key="${g.sportSlug}:${g.leagueSlug}:${g.id}">
+                  <div class="match-grid">
+                    <div class="team home"><span>${g.homeName}</span>${logoHtml(g.homeLogo, g.homeShort)}</div>
+                    <div class="score-box ${isPre ? "pre" : ""}">${isPre ? "VS" : `${g.homeScore} - ${g.awayScore}`}</div>
+                    <div class="team away">${logoHtml(g.awayLogo, g.awayShort)}<span>${g.awayName}</span></div>
+                  </div>
+                  <div class="match-sub">
+                    ${badge}
+                    <span class="forecast-chip">${g.forecast.chipStr}</span>
+                    ${g.oddsDetails ? `<span class="odds-tag">${g.oddsDetails}</span>` : ""}
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>`;
+      }).join("");
+
+      matchesContainer.querySelectorAll(".match-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          const [sp, lg, id] = row.dataset.key.split(":");
+          const game = allGames.find((x) => x.sportSlug === sp && x.leagueSlug === lg && String(x.id) === String(id));
+          if (game) openMatchModal(game);
+        });
+      });
+    }
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalBody = document.getElementById("modalBody");
+
+    async function openMatchModal(game) {
+      selectedGame = game;
+      selectedSummary = null;
+      activeModalTab = "prestat";
+      document.querySelectorAll(".modal-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "prestat"));
+
+      document.getElementById("modalLeague").textContent = game.league;
+      document.getElementById("modalMatchup").innerHTML = `
+        <div class="modal-team"><span>${game.homeShort}</span>${logoHtml(game.homeLogo, game.homeShort)}</div>
+        <div class="modal-vs">${game.state === "pre" ? "VS" : `${game.homeScore} - ${game.awayScore}`}</div>
+        <div class="modal-team">${logoHtml(game.awayLogo, game.awayShort)}<span>${game.awayShort}</span></div>`;
+
+      modalBackdrop.classList.add("open");
+      modalBody.innerHTML = `<div class="status-box">Loading real match summary, H2H, and boxscore from ESPN...</div>`;
+
+      try {
+        const res = await fetch(`${game.summaryBase}?event=${game.id}`);
+        if (res.ok) {
+          selectedSummary = await res.json();
+          selectedGame.forecast = computeRealExpectedScore(selectedGame, selectedSummary);
+        }
+      } catch (e) {
+        selectedSummary = null;
+      }
+      renderModalTab();
+    }
+
+    function renderModalTab() {
+      const g = selectedGame;
+      const s = selectedSummary;
+      const teams = (s && s.boxscore && s.boxscore.teams) || [];
+      const hStats = teams[0] ? teams[0].statistics || [] : [];
+      const aStats = teams[1] ? teams[1].statistics || [] : [];
+
+      if (activeModalTab === "prestat") {
+        const rows = hStats.slice(0, 8).map((st, idx) => ({
+          label: (st.label || st.name || "").toUpperCase(),
+          h: st.displayValue,
+          a: aStats[idx] ? aStats[idx].displayValue : "—"
+        }));
+
+        const rowsHtml = rows.length
+          ? rows.map((r) => `
+              <div class="prestat-row">
+                <span class="prestat-val home">${r.h ?? "—"}</span>
+                <span class="prestat-label">${r.label}</span>
+                <span class="prestat-val away">${r.a ?? "—"}</span>
+              </div>`).join("")
+          : `<div class="status-box" style="padding:18px;">No boxscore averages published by ESPN for this match yet.</div>`;
+
+        modalBody.innerHTML = `
+          <div class="forecast-banner">
+            <div>
+              <div class="forecast-banner-title">${g.forecast.label}</div>
+              <div class="forecast-banner-sub">${g.forecast.sourcesText}</div>
+            </div>
+            <div class="forecast-banner-score">${g.forecast.scoreStr}</div>
+          </div>
+          ${rowsHtml}`;
+      } else if (activeModalTab === "stats") {
+        if (!hStats.length) {
+          modalBody.innerHTML = `<div class="status-box">No live boxscore statistics published by ESPN yet.</div>`;
+          return;
+        }
+        modalBody.innerHTML = hStats.map((st, idx) => {
+          const aw = aStats[idx];
+          if (!aw) return "";
+          const hv = parseFloat(st.displayValue) || 0;
+          const av = parseFloat(aw.displayValue) || 0;
+          const total = hv + av || 1;
+          return `
+            <div class="stat-row">
+              <div class="stat-labels"><span>${st.displayValue}</span><span style="color:var(--text-secondary);">${st.label || st.name}</span><span>${aw.displayValue}</span></div>
+              <div class="stat-bar-wrap"><div class="stat-bar-home" style="width:${(hv / total) * 100}%"></div><div class="stat-bar-away" style="width:${(av / total) * 100}%"></div></div>
+            </div>`;
+        }).join("");
+      } else if (activeModalTab === "summary") {
+        const events = (s && (s.keyEvents || s.scoringPlays)) || [];
+        const venue = s && s.gameInfo && s.gameInfo.venue ? s.gameInfo.venue.fullName : "";
+        if (!events.length) {
+          modalBody.innerHTML = `<div class="status-box">${venue ? `<strong>Venue:</strong> ${venue}<br><br>` : ""}No key match events recorded by ESPN yet.</div>`;
+          return;
+        }
+        modalBody.innerHTML = `${venue ? `<div style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;"><strong>Venue:</strong> ${venue}</div>` : ""}` +
+          events.map((ev) => `
+            <div class="event-item">
+              <span><strong>${(ev.clock && ev.clock.displayValue) || ""}</strong> ${ev.text || (ev.type && ev.type.text) || ""}</span>
+              <span style="color:var(--accent);font-weight:700;">${ev.team && ev.team.displayName ? ev.team.displayName : ""}</span>
+            </div>`).join("");
+      } else if (activeModalTab === "standings") {
+        const series = (s && s.seasonseries) || [];
+        modalBody.innerHTML = `
+          <div class="prestat-row">
+            <span class="prestat-val home">${g.homeRecord || "—"}</span>
+            <span class="prestat-label">SEASON RECORD</span>
+            <span class="prestat-val away">${g.awayRecord || "—"}</span>
+          </div>
+          ${series.length
+            ? series.map((ser) => `<div style="margin-top:12px;font-size:12.5px;color:var(--text-secondary);"><strong>Season Series:</strong> ${ser.summary || ""}</div>`).join("")
+            : `<div class="status-box" style="margin-top:12px;padding:16px;">No head-to-head series returned by ESPN for this match.</div>`}`;
+      }
+    }
+
+    document.getElementById("modalClose").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.remove("open"); });
+    document.querySelectorAll(".modal-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".modal-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeModalTab = tab.dataset.tab;
+        renderModalTab();
+      });
+    });
+
+    const prevDaysBtn = document.getElementById("prevDaysBtn");
+    const prevDaysMenu = document.getElementById("prevDaysMenu");
+    prevDaysBtn.addEventListener("click", (e) => { e.stopPropagation(); prevDaysMenu.classList.toggle("open"); });
+    document.addEventListener("click", () => prevDaysMenu.classList.remove("open"));
+
+    document.querySelectorAll("#datesRow > .nav-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#datesRow .nav-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const off = parseInt(btn.dataset.day, 10);
+        currentDateStr = getDateParam(off);
+        currentDayLabel = off === -1 ? "Yesterday" : off === 1 ? "Tomorrow" : "Today";
+        loadAllSelectedGames();
+      });
+    });
+
+    document.querySelectorAll("#filtersRow .nav-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filtersRow .nav-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderMatches();
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", loadAllSelectedGames);
+
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      localStorage.setItem("obiscores-theme", theme);
+      themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+    applyTheme(localStorage.getItem("obiscores-theme") || "dark");
+    themeToggle.addEventListener("click", () => {
+      applyTheme(htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    buildPreviousDaysDropdown();
+    discoverEspnCatalog();
+  </script>
+</body>
+</html>
