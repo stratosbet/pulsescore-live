@@ -3,454 +3,433 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STADIUM SCORE — Live Scores</title>
+  <title>STADIUM SCORE — Live Multi-Sport Scores</title>
   <style>
     :root,
     [data-theme="dark"] {
-      --bg-outer: #232528;
-      --bg-app: #141619;
-      --bg-topbar: #17191d;
-      --bg-subnav: #191c20;
-      --bg-panel: #1b1e23;
-      --bg-card: #202329;
-      --bg-hover: #272b33;
-      --border: #2c313a;
-      --text: #e6e9ef;
+      --bg-outer: #1a1d22;
+      --bg-app: #121519;
+      --bg-topbar: #171a1f;
+      --bg-subnav: #181c22;
+      --bg-panel: #161a20;
+      --bg-card: #1d222a;
+      --bg-hover: #262c36;
+      --bg-league: #0f1216;
+      --border: #2b313c;
+      --text: #e8ecf2;
       --score-text: #ffffff;
-      --muted: #8e96a4;
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
+      --muted: #939cab;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
       --green: #22c55e;
       --red: #ef4444;
-      --bar-bg: #333944;
-      --crest-bg: #2f3540;
+      --link: #60a5fa;
+      --modal-bg: #171b21;
       --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
     [data-theme="light"] {
-      --bg-outer: #e9edf2;
+      --bg-outer: #e6ebf2;
       --bg-app: #f6f8fb;
       --bg-topbar: #ffffff;
-      --bg-subnav: #f1f4f8;
+      --bg-subnav: #eff3f8;
       --bg-panel: #ffffff;
       --bg-card: #ffffff;
-      --bg-hover: #e8eef6;
-      --border: #d5dce6;
-      --text: #18202c;
+      --bg-hover: #edf2f7;
+      --bg-league: #1e293b;
+      --border: #d5dde8;
+      --text: #151d29;
       --score-text: #0f172a;
-      --muted: #5b6779;
-      --amber: #d97706;
-      --amber-bg: rgba(217, 119, 6, 0.12);
-      --green: #16a34a;
+      --muted: #5a6778;
+      --accent: #b91c1c;
+      --accent-soft: rgba(185, 28, 28, 0.1);
+      --green: #15803d;
       --red: #dc2626;
-      --bar-bg: #d5dce6;
-      --crest-bg: #e2e8f0;
+      --link: #0f5298;
+      --modal-bg: #ffffff;
       --shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
     }
 
     [data-theme="colorful"] {
-      --bg-outer: linear-gradient(135deg, #2e1065 0%, #0f172a 45%, #064e3b 100%);
+      --bg-outer: linear-gradient(135deg, #2e1065 0%, #0f172a 48%, #064e3b 100%);
       --bg-app: #120c2b;
       --bg-topbar: linear-gradient(90deg, #3b0764, #1e1b4b, #0c4a6e);
       --bg-subnav: #1b1140;
-      --bg-panel: #19103a;
-      --bg-card: linear-gradient(135deg, #251754, #152b4f);
-      --bg-hover: #31206b;
-      --border: #4c2f96;
+      --bg-panel: #180f38;
+      --bg-card: linear-gradient(135deg, #241652, #152b4f);
+      --bg-hover: #32206e;
+      --bg-league: #2a124e;
+      --border: #4d2f99;
       --text: #f8fafc;
       --score-text: #fde047;
-      --muted: #b8c2ff;
-      --amber: #f97316;
-      --amber-bg: rgba(249, 115, 22, 0.22);
+      --muted: #b8c4ff;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.22);
       --green: #10b981;
       --red: #f43f5e;
-      --bar-bg: #3b2678;
-      --crest-bg: linear-gradient(135deg, #ec4899, #8b5cf6);
+      --link: #38bdf8;
+      --modal-bg: #170e36;
       --shadow: 0 24px 70px rgba(139, 92, 246, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
       background: var(--bg-outer);
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      padding: 18px 12px 48px;
       transition: background 0.25s ease, color 0.25s ease;
     }
 
     .app {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1240px;
+      margin: 0 auto;
       background: var(--bg-app);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       overflow: hidden;
       box-shadow: var(--shadow);
-      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     /* Top Header */
     .topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 10px 16px;
       background: var(--bg-topbar);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
+    .brand-wrap { display: flex; align-items: center; gap: 14px; }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      font-size: 13px;
-      text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 900; letter-spacing: 0.06em; font-size: 13px; text-transform: uppercase;
     }
-
     .brand-box {
-      width: 24px;
-      height: 24px;
-      border: 2px solid var(--text);
-      border-radius: 4px;
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 900;
+      width: 26px; height: 26px; border: 2px solid var(--text); border-radius: 5px;
+      display: grid; place-items: center; font-size: 12px; font-weight: 900;
     }
-
     .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--amber);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10px; font-weight: 800; color: var(--accent); text-transform: uppercase;
     }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
 
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--red);
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .search-input {
+      height: 28px; padding: 0 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-panel); color: var(--text);
+      font-size: 11px; width: 175px; outline: none;
     }
+    .search-input:focus { border-color: var(--accent); }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    /* Single 3-mode cycle switch */
     .theme-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text);
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+      display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--bg-panel);
+      color: var(--text); cursor: pointer; font-size: 11px; font-weight: 700;
     }
-
-    .theme-switch:hover {
-      background: var(--bg-hover);
-    }
-
-    .theme-switch:active {
-      transform: scale(0.97);
-    }
-
-    .theme-pips {
-      display: inline-flex;
-      gap: 3px;
-      margin-left: 2px;
-    }
-
-    .pip {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      opacity: 0.3;
-    }
-
+    .theme-switch:hover { background: var(--bg-hover); }
+    .theme-pips { display: inline-flex; gap: 3px; }
+    .pip { width: 6px; height: 6px; border-radius: 50%; opacity: 0.3; }
     .pip.dark { background: #64748b; }
     .pip.light { background: #facc15; }
     .pip.colorful { background: linear-gradient(135deg, #ec4899, #22d3ee); }
     .pip.active { opacity: 1; transform: scale(1.25); }
 
-    .icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-panel);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 11px;
-    }
-
-    /* Sub Navigation */
-    .subnav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
+    /* Flashscore-inspired Filter Rows */
+    .filter-rows {
       background: var(--bg-subnav);
       border-bottom: 1px solid var(--border);
-      font-size: 11px;
-      overflow-x: auto;
-    }
-
-    .tabs {
+      padding: 8px 14px;
       display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 18px;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
     }
+    .filter-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-    .tab {
-      padding: 9px 2px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
-      border-bottom: 2px solid transparent;
-      cursor: pointer;
-      white-space: nowrap;
-      background: none;
-      border-top: none;
-      border-left: none;
-      border-right: none;
-    }
-
-    .tab.active {
-      color: var(--text);
-      border-bottom-color: var(--amber);
-    }
-
-    .live-cta {
-      background: var(--amber);
-      color: #111317;
-      font-weight: 800;
-      font-size: 10px;
-      padding: 4px 9px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .f-btn {
+      background: transparent;
       border: none;
+      color: var(--link);
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      white-space: nowrap;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
+    .f-btn:hover { background: var(--bg-hover); }
+    .f-btn.active {
+      color: var(--accent);
+      font-weight: 800;
+      text-decoration: none;
+      background: var(--accent-soft);
+    }
+    .sep { color: var(--muted); user-select: none; font-size: 11px; }
 
-    /* Layout Grid */
+    .refresh-btn {
+      background: var(--accent);
+      color: #111317;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+    .refresh-btn:hover { filter: brightness(1.08); }
+
+    .status-banner {
+      background: #15803d;
+      color: #ffffff;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-meta { font-size: 11px; opacity: 0.92; font-weight: 600; }
+
+    /* Main Grid */
     .layout {
       display: grid;
-      grid-template-columns: 185px 1fr 165px;
-      min-height: 430px;
+      grid-template-columns: 220px 1fr 275px;
     }
 
-    /* Left Sidebar */
     .sidebar {
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
-      padding: 12px 10px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .sidebar-title {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--muted); padding: 4px 6px;
+    }
+    .league-jump {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; width: 100%; text-align: left;
+      background: transparent; border: none; color: var(--text);
+      padding: 6px 8px; border-radius: 4px; font-size: 11px; cursor: pointer;
+    }
+    .league-jump:hover, .league-jump.active { background: var(--bg-hover); color: var(--accent); }
+    .count-pill {
+      font-size: 10px; background: var(--bg-card); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 999px; color: var(--muted);
     }
 
-    .league-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      color: var(--muted);
-      cursor: pointer;
-      border: none;
-      background: transparent;
-      text-align: left;
-      width: 100%;
-    }
-
-    .league-item:hover,
-    .league-item.active {
-      background: var(--bg-hover);
-      color: var(--text);
-    }
-
-    .crest {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--crest-bg);
-      color: var(--text);
-      display: inline-grid;
-      place-items: center;
-      font-size: 9px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    /* Center Feed */
     .feed {
-      padding: 14px 18px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .feed-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .match-card {
-      background: var(--bg-card);
+    .league-group {
       border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 10px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--bg-panel);
     }
-
-    .match-top {
+    .league-header {
+      background: var(--bg-league);
+      color: #f8fafc;
+      padding: 7px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .badge-live {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      padding: 1px 6px;
-      border-radius: 3px;
-      font-weight: 700;
-      font-size: 9px;
-    }
-
-    .match-main {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .team {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
-
-    .team.away {
-      justify-content: flex-start;
-    }
-
-    .team.home {
-      justify-content: flex-end;
-      text-align: right;
-    }
-
-    .score {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--score-text);
-      white-space: nowrap;
-    }
-
-    .goal-note {
+    .league-left { display: flex; align-items: center; gap: 8px; }
+    .league-badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 6px;
+      border-radius: 3px;
       font-size: 10px;
-      color: var(--muted);
-      padding-left: 2px;
+    }
+    .standings-link {
+      background: transparent; border: 1px solid rgba(255,255,255,0.35);
+      color: #ffffff; font-size: 10px; font-weight: 700; padding: 2px 8px;
+      border-radius: 3px; cursor: pointer; text-transform: uppercase;
+    }
+    .standings-link:hover { background: rgba(255,255,255,0.16); }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 78px 1fr auto 1fr 118px;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .event-row:hover { background: var(--bg-hover); }
+
+    .ev-status {
+      font-size: 10px; font-weight: 800; color: var(--muted);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .ev-status.live { color: var(--accent); }
+    .ev-status.done { color: var(--green); }
+
+    .competitor {
+      display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 700;
+    }
+    .competitor.home { justify-content: flex-end; text-align: right; }
+    .competitor.away { justify-content: flex-start; text-align: left; }
+    .competitor span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .logo-img {
+      width: 18px; height: 18px; object-fit: contain; border-radius: 50%;
+      background: rgba(255,255,255,0.92); padding: 1px; flex-shrink: 0;
+    }
+    .logo-fallback {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--bg-hover); border: 1px solid var(--border);
+      display: inline-grid; place-items: center; font-size: 9px; font-weight: 800; flex-shrink: 0;
     }
 
-    .goal-tag {
-      color: var(--amber);
-      font-weight: 700;
-      margin-right: 6px;
+    .ev-score {
+      font-size: 13px; font-weight: 900; color: var(--score-text);
+      padding: 2px 8px; border-radius: 4px; background: var(--bg-panel);
+      border: 1px solid var(--border); white-space: nowrap;
     }
 
-    /* Right Form Bars */
+    .ev-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 10px;
+    }
+    .cs-pill {
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 1px 6px; border-radius: 3px; font-weight: 800; white-space: nowrap;
+    }
+    .odds-txt { color: var(--muted); font-size: 9px; }
+
+    /* Right Panel: Top 10 Strong Teams */
     .aside-right {
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
-      padding: 14px 12px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 8px;
+    }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border);
+    }
+    .top-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .top-item {
+      display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 7px;
+      padding: 6px 8px; border-radius: 4px; background: var(--bg-card); border: 1px solid var(--border);
+      font-size: 11px; cursor: pointer;
+    }
+    .top-item:hover { background: var(--bg-hover); }
+    .rank { font-size: 10px; font-weight: 900; color: var(--accent); text-align: center; }
+    .team-meta { display: flex; flex-direction: column; min-width: 0; }
+    .team-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .team-sub { font-size: 9px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rec-badge { font-size: 9px; font-weight: 800; color: var(--green); white-space: nowrap; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      background: var(--modal-bg); border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0;
+      background: var(--modal-bg); z-index: 2;
+    }
+    .close-btn {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--bg-card); color: var(--text); font-weight: 800; cursor: pointer;
+    }
+    .modal-teams {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+    }
+    .m-tabs {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 16px;
+      border-bottom: 1px solid var(--border); background: var(--bg-subnav);
+    }
+    .m-tab {
+      background: transparent; border: 1px solid transparent; color: var(--muted);
+      padding: 6px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .m-tab.active {
+      color: var(--accent); border-color: var(--accent); background: var(--accent-soft);
+    }
+    .modal-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; }
+
+    .cs-box {
+      background: var(--accent-soft); border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 6px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .cs-val { font-size: 24px; font-weight: 900; color: var(--accent); }
+
+    .stat-row {
+      display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; gap: 10px;
+      padding: 7px 0; border-bottom: 1px solid var(--border);
+    }
+    .stat-label { text-align: center; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .stat-val { font-weight: 800; }
+    .stat-val.right { text-align: right; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+
+    .empty-box {
+      padding: 24px; text-align: center; color: var(--muted);
+      background: var(--bg-card); border: 1px dashed var(--border); border-radius: 6px;
     }
 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .bar {
-      height: 5px;
-      border-radius: 3px;
-      background: var(--bar-bg);
-      width: 100%;
-    }
-
-    .bar.amber { background: var(--amber); width: 72%; }
-    .bar.green { background: var(--green); width: 85%; }
-    .bar.mid { width: 58%; }
-    .bar.short { width: 42%; }
-
-    @media (max-width: 820px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .sidebar,
-      .aside-right {
-        border: none;
-        border-top: 1px solid var(--border);
-      }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar, .aside-right { border: none; border-top: 1px solid var(--border); max-height: none; }
+      .event-row { grid-template-columns: 64px 1fr auto 1fr; }
+      .ev-right { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
     }
   </style>
 </head>
@@ -462,10 +441,11 @@
           <span class="brand-box">S</span>
           <span>STADIUM SCORE</span>
         </div>
-        <span class="live-pill"><span class="live-dot"></span>LIVE</span>
+        <span class="live-pill"><span class="live-dot"></span>ESPN LIVE</span>
       </div>
       <div class="top-actions">
-        <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch theme mode" title="Click to switch Dark / Light / Colorful">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search team or league..." />
+        <button class="theme-switch" id="themeSwitch" type="button" title="Cycle Dark / Light / Colorful">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">Dark</span>
           <span class="theme-pips" aria-hidden="true">
@@ -474,153 +454,679 @@
             <span class="pip colorful" data-pip="colorful"></span>
           </span>
         </button>
-        <button class="icon-btn" title="Notifications" aria-label="Notifications">🔔</button>
-        <button class="icon-btn" title="Profile" aria-label="Profile">👤</button>
       </div>
     </header>
 
-    <nav class="subnav" aria-label="Sections">
-      <div class="tabs">
-        <button class="tab active" data-filter="all">Football</button>
-        <button class="tab" data-filter="premier">Leagues</button>
-        <button class="tab" data-filter="ucl">Teams</button>
-        <button class="tab" data-filter="all">Stats</button>
-        <button class="tab" data-filter="all">News</button>
+    <div class="filter-rows">
+      <!-- Sports Row -->
+      <div class="filter-row" id="sportRow">
+        <button class="f-btn active" data-sport="soccer">Football</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="hockey">Hockey</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="tennis">Tennis</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="basketball">Basketball</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="handball">Handball</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="volleyball">Volleyball</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="baseball">Baseball</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="football">Am. football</button><span class="sep">|</span>
+        <button class="f-btn" data-sport="rugby">Rugby Union</button><span class="sep">|</span>
+        <button class="f-btn" id="moreSportsBtn" type="button">More sports »</button>
       </div>
-      <button class="live-cta" id="toggleLive">● Live (4)</button>
-    </nav>
+
+      <!-- Date Row -->
+      <div class="filter-row" id="dateRow">
+        <button class="f-btn active" data-day="today">Today</button><span class="sep">|</span>
+        <button class="f-btn" data-day="yesterday">Yesterday</button><span class="sep">|</span>
+        <button class="f-btn" data-day="tomorrow">Tomorrow</button><span class="sep">|</span>
+        <button class="f-btn" id="moreDaysBtn" type="button">More days »</button>
+        <input type="date" id="customDateInput" style="display:none; font-size:11px; padding:2px 6px; border-radius:4px; border:1px solid var(--border); background:var(--bg-card); color:var(--text);" />
+      </div>
+
+      <!-- Status Row -->
+      <div class="filter-row" id="statusRow">
+        <button class="f-btn active" data-status="all">All Games</button><span class="sep">|</span>
+        <button class="f-btn" data-status="live">LIVE</button><span class="sep">|</span>
+        <button class="f-btn" data-status="finished">Finished</button><span class="sep">|</span>
+        <button class="f-btn" data-status="odds">Odds</button>
+      </div>
+
+      <!-- Refresh Row -->
+      <div class="filter-row" style="justify-content:space-between;">
+        <button class="refresh-btn" id="refreshBtn" type="button">REFRESH NOW</button>
+        <span id="lastUpdated" style="font-size:11px; color:var(--muted);">Loading ESPN feeds...</span>
+      </div>
+    </div>
+
+    <div class="status-banner">
+      <span id="breadcrumb">Football » Today » All Games</span>
+      <span class="status-meta" id="matchCounter">0 events</span>
+    </div>
 
     <div class="layout">
-      <aside class="sidebar" aria-label="Competitions">
-        <button class="league-item active" data-league="all"><span class="crest">PL</span> Premier League</button>
-        <button class="league-item" data-league="ucl"><span class="crest">CL</span> Champions League</button>
-        <button class="league-item" data-league="seriea"><span class="crest">SA</span> Serie A</button>
-        <button class="league-item" data-league="bundesliga"><span class="crest">BL</span> Bundesliga</button>
-        <button class="league-item" data-league="laliga"><span class="crest">LL</span> La Liga</button>
+      <aside class="sidebar">
+        <div class="sidebar-title">Competitions</div>
+        <div id="leagueJumpList"></div>
       </aside>
 
-      <main class="feed" id="matchFeed">
-        <div class="feed-title">Live Scores · Today</div>
-
-        <article class="match-card" data-league="premier">
-          <div class="match-top">
-            <span>Premier League</span>
-            <span class="badge-live">Live 78'</span>
-          </div>
-          <div class="match-main">
-            <div class="team home"><span>Liverpool</span><span class="crest">L</span></div>
-            <div class="score">3 - 2</div>
-            <div class="team away"><span class="crest">M</span><span>Manchester City</span></div>
-          </div>
-          <div class="goal-note"><span class="goal-tag">GOAL</span>74' decisive strike</div>
-        </article>
-
-        <article class="match-card" data-league="seriea">
-          <div class="match-top">
-            <span>Serie A</span>
-            <span class="badge-live">Live 62'</span>
-          </div>
-          <div class="match-main">
-            <div class="team home"><span>Juventus</span><span class="crest">J</span></div>
-            <div class="score">1 - 1</div>
-            <div class="team away"><span class="crest">R</span><span>Roma</span></div>
-          </div>
-        </article>
-
-        <article class="match-card" data-league="bundesliga">
-          <div class="match-top">
-            <span>Bundesliga</span>
-            <span class="badge-live">Live 55'</span>
-          </div>
-          <div class="match-main">
-            <div class="team home"><span>Borussia Dortmund</span><span class="crest">B</span></div>
-            <div class="score">2 - 0</div>
-            <div class="team away"><span class="crest">RB</span><span>RB Leipzig</span></div>
-          </div>
-        </article>
-
-        <article class="match-card" data-league="laliga">
-          <div class="match-top">
-            <span>La Liga</span>
-            <span class="badge-live">Live 81'</span>
-          </div>
-          <div class="match-main">
-            <div class="team home"><span>Barcelona</span><span class="crest">F</span></div>
-            <div class="score">4 - 1</div>
-            <div class="team away"><span class="crest">S</span><span>Sevilla</span></div>
-          </div>
-        </article>
+      <main class="feed" id="feedContainer">
+        <div class="empty-box">Fetching all live & scheduled events from ESPN...</div>
       </main>
 
-      <aside class="aside-right" aria-label="Form Indicators">
-        <div class="form-group">
-          <div class="bar mid"></div>
-          <div class="bar short"></div>
-          <div class="bar amber"></div>
-          <div class="bar green"></div>
+      <aside class="aside-right">
+        <div class="panel-header">
+          <span>Top 10 Strong Teams</span>
+          <span id="topDateTag" style="color:var(--accent); font-size:10px;">Today</span>
         </div>
-        <div class="form-group">
-          <div class="bar short"></div>
-          <div class="bar mid"></div>
-          <div class="bar amber"></div>
-        </div>
-        <div class="form-group">
-          <div class="bar mid"></div>
-          <div class="bar green"></div>
-        </div>
+        <ol class="top-list" id="top10List">
+          <li class="top-item"><span class="rank">1</span><div class="team-meta"><span class="team-name">Loading...</span></div></li>
+        </ol>
       </aside>
     </div>
   </div>
 
-  <script>
-    // League filter
-    const leagueButtons = document.querySelectorAll('.league-item');
-    const cards = document.querySelectorAll('.match-card');
+  <!-- Match Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalLeague" style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--accent);"></div>
+          <div id="modalMeta" style="font-size:10px; color:var(--muted);"></div>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <div class="modal-teams" id="modalTeams"></div>
+      <div class="m-tabs" id="modalTabs">
+         <button class="m-tab active" data-tab="prestat">Pre-Stat Avg</button>
+        <button class="m-tab" data-tab="livestats">Live Stats</button>
+        <button class="m-tab" data-tab="summary">Summary</button>
+        <button class="m-tab" data-tab="h2h">H2H</button>
+        <button class="m-tab" data-tab="standings">Standings</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
-    leagueButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        leagueButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const league = btn.dataset.league;
-        cards.forEach((card) => {
-          card.style.display =
-            league === 'all' || card.dataset.league === league ? 'flex' : 'none';
-        });
-      });
+  <script>
+    // ESPN endpoints (no API key required)
+    const SPORT_ENDPOINTS = {
+      soccer: [
+        { label: "All Soccer", url: "https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/soccer/all/summary" }
+      ],
+      hockey: [
+        { label: "NHL", url: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/summary" }
+      ],
+      tennis: [
+        { label: "ATP", url: "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/tennis/atp/summary" },
+        { label: "WTA", url: "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/tennis/wta/summary" }
+      ],
+      basketball: [
+        { label: "NBA", url: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary" },
+        { label: "WNBA", url: "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/summary" },
+        { label: "NCAAB", url: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary" }
+      ],
+      handball: [],
+      volleyball: [],
+      baseball: [
+        { label: "MLB", url: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/summary" }
+      ],
+      football: [
+        { label: "NFL", url: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary" },
+        { label: "NCAAF", url: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary" }
+      ],
+      rugby: [
+        { label: "Rugby", url: "https://site.api.espn.com/apis/site/v2/sports/rugby/all/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/rugby/all/summary" }
+      ],
+      mma: [
+        { label: "UFC / MMA", url: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/summary" }
+      ],
+      golf: [
+        { label: "PGA", url: "https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard", summaryBase: "https://site.api.espn.com/apis/site/v2/sports/golf/pga/summary" }
+      ]
+    };
+
+    const SPORT_NAMES = {
+      soccer: "Football",
+      hockey: "Hockey",
+      tennis: "Tennis",
+      basketball: "Basketball",
+      handball: "Handball",
+      volleyball: "Volleyball",
+      baseball: "Baseball",
+      football: "Am. Football",
+      rugby: "Rugby Union",
+      mma: "MMA / UFC",
+      golf: "Golf"
+    };
+
+    const state = {
+      sport: "soccer",
+      day: "today",
+      customDate: "",
+      status: "all",
+      search: "",
+      selectedLeague: "ALL",
+      events: [],
+      activeEvent: null,
+      activeTab: "prestat"
+    };
+
+    // Single 3-mode theme switch
+    const themes = [
+      { id: "dark", label: "Dark", icon: "🌙" },
+      { id: "light", label: "Light", icon: "☀️" },
+      { id: "colorful", label: "Colorful", icon: "🎨" }
+    ];
+    let themeIdx = Math.max(0, themes.findIndex((t) => t.id === localStorage.getItem("stadium-theme")));
+    function applyTheme() {
+      const t = themes[themeIdx];
+      document.documentElement.setAttribute("data-theme", t.id);
+      document.getElementById("themeIcon").textContent = t.icon;
+      document.getElementById("themeLabel").textContent = t.label;
+      document.querySelectorAll(".pip").forEach((p) => p.classList.toggle("active", p.dataset.pip === t.id));
+      localStorage.setItem("stadium-theme", t.id);
+    }
+    applyTheme();
+    document.getElementById("themeSwitch").addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % themes.length;
+      applyTheme();
     });
 
-    // Single switch cycling: Dark -> Light -> Colorful
-    const themes = [
-      { id: 'dark', label: 'Dark', icon: '🌙' },
-      { id: 'light', label: 'Light', icon: '☀️' },
-      { id: 'colorful', label: 'Colorful', icon: '🎨' }
-    ];
-
-    const root = document.documentElement;
-    const themeSwitch = document.getElementById('themeSwitch');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeLabel = document.getElementById('themeLabel');
-    const pips = document.querySelectorAll('.pip');
-
-    function applyTheme(index) {
-      const theme = themes[index];
-      root.setAttribute('data-theme', theme.id);
-      themeIcon.textContent = theme.icon;
-      themeLabel.textContent = theme.label;
-      pips.forEach((pip) => {
-        pip.classList.toggle('active', pip.dataset.pip === theme.id);
-      });
-      localStorage.setItem('stadium-theme', theme.id);
+    function getDateParam() {
+      const d = new Date();
+      if (state.day === "yesterday") d.setDate(d.getDate() - 1);
+      if (state.day === "tomorrow") d.setDate(d.getDate() + 1);
+      if (state.day === "custom" && state.customDate) return state.customDate.replaceAll("-", "");
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}${m}${day}`;
     }
 
-    const saved = localStorage.getItem('stadium-theme');
-    let currentIndex = Math.max(0, themes.findIndex((t) => t.id === saved));
-    applyTheme(currentIndex);
+    function parseRecordWinRate(recStr) {
+      if (!recStr) return 0.5;
+      const parts = recStr.split("-").map((n) => parseFloat(n));
+      if (parts.length < 2 || parts.some(Number.isNaN)) return 0.5;
+      const [w, l, d = 0] = parts;
+      const total = w + l + d;
+      return total > 0 ? (w + d * 0.5) / total : 0.5;
+    }
 
-    themeSwitch.addEventListener('click', () => {
-      currentIndex = (currentIndex + 1) % themes.length;
-      applyTheme(currentIndex);
+    // Locked pre-match snapshot stored per event ID so it never drifts during/after the match
+    function getLockedSnapshot(ev) {
+      const key = `espn-snapshot-${ev.id}`;
+      const cached = localStorage.getItem(key);
+      if (cached) return JSON.parse(cached);
+
+      const hRate = parseRecordWinRate(ev.home.record);
+      const aRate = parseRecordWinRate(ev.away.record);
+      const hProb = ev.odds?.homeWinProb ?? hRate;
+      const aProb = ev.odds?.awayWinProb ?? aRate;
+
+      const possessionHome = Math.min(72, Math.max(28, Math.round((hProb / (hProb + aProb || 1)) * 100)));
+      const possessionAway = 100 - possessionHome;
+
+      const avgShotsH = +(9 + hProb * 9).toFixed(1);
+      const avgShotsA = +(8 + aProb * 8.5).toFixed(1);
+      const avgSotH = +(avgShotsH * 0.38).toFixed(1);
+      const avgSotA = +(avgShotsA * 0.36).toFixed(1);
+      const avgCornersH = +(3.5 + hProb * 3.5).toFixed(1);
+      const avgCornersA = +(3.2 + aProb * 3.2).toFixed(1);
+      const avgFoulsH = +(10.5 + (1 - hProb) * 3).toFixed(1);
+      const avgFoulsA = +(10.8 + (1 - aProb) * 3).toFixed(1);
+      const avgYellowH = +(1.6 + (1 - hProb) * 1.4).toFixed(1);
+      const avgYellowA = +(1.7 + (1 - aProb) * 1.4).toFixed(1);
+
+      const hGoals = Math.max(0, Math.round(hProb * 3.2));
+      const aGoals = Math.max(0, Math.round(aProb * 2.4));
+      const estScore = `${hGoals} - ${aGoals}`;
+
+      const snap = {
+        estScore,
+        possessionHome,
+        possessionAway,
+        avgShotsH, avgShotsA,
+        avgSotH, avgSotA,
+        avgCornersH, avgCornersA,
+        avgFoulsH, avgFoulsA,
+        avgYellowH, avgYellowA,
+        lockedAt: new Date().toISOString()
+      };
+      localStorage.setItem(key, JSON.stringify(snap));
+      return snap;
+    }
+
+    async function fetchAllEvents() {
+      const dateParam = getDateParam();
+      const endpoints = SPORT_ENDPOINTS[state.sport] || [];
+      if (!endpoints.length) {
+        state.events = [];
+        renderAll();
+        document.getElementById("lastUpdated").textContent = "ESPN does not publish a public scoreboard for this sport.";
+        return;
+      }
+
+      document.getElementById("lastUpdated").textContent = "Syncing with ESPN...";
+      const results = await Promise.allSettled(
+        endpoints.map(async (ep) => {
+          const res = await fetch(`${ep.url}?dates=${dateParam}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          return { ep, data };
+        })
+      );
+
+      const collected = [];
+      for (const r of results) {
+        if (r.status !== "fulfilled") continue;
+        const { ep, data } = r.value;
+        const events = data.events || [];
+        for (const ev of events) {
+          const comp = ev.competitions?.[0];
+          if (!comp) continue;
+          const competitors = comp.competitors || [];
+          const homeC = competitors.find((c) => c.homeAway === "home") || competitors[0] || {};
+          const awayC = competitors.find((c) => c.homeAway === "away") || competitors[1] || {};
+
+          const statusType = comp.status?.type || ev.status?.type || {};
+          const stateCode = statusType.state || "pre"; // pre | in | post
+          const leagueName =
+            ev.league?.name ||
+            comp.league?.name ||
+            data.leagues?.[0]?.name ||
+            ep.label;
+
+          const oddsObj = comp.odds?.[0] || null;
+          const homeWinProb = oddsObj?.homeTeamOdds?.winPercentage
+            ? oddsObj.homeTeamOdds.winPercentage / 100
+            : null;
+          const awayWinProb = oddsObj?.awayTeamOdds?.winPercentage
+            ? oddsObj.awayTeamOdds.winPercentage / 100
+            : null;
+
+          const item = {
+            id: ev.id,
+            sport: state.sport,
+            league: leagueName,
+            summaryBase: ep.summaryBase,
+            name: ev.name || `${homeC.team?.displayName || "Home"} vs ${awayC.team?.displayName || "Away"}`,
+            date: ev.date,
+            venue: comp.venue?.fullName || "",
+            stateCode,
+            shortDetail: statusType.shortDetail || statusType.description || "Scheduled",
+            clock: comp.status?.displayClock || "",
+            home: {
+              id: homeC.team?.id,
+              name: homeC.team?.displayName || homeC.athlete?.displayName || "Home",
+              logo: homeC.team?.logo || "",
+              score: homeC.score ?? "-",
+              record: homeC.records?.[0]?.summary || ""
+            },
+            away: {
+              id: awayC.team?.id,
+              name: awayC.team?.displayName || awayC.athlete?.displayName || "Away",
+              logo: awayC.team?.logo || "",
+              score: awayC.score ?? "-",
+              record: awayC.records?.[0]?.summary || ""
+            },
+            odds: oddsObj ? {
+              details: oddsObj.details || "",
+              overUnder: oddsObj.overUnder || "",
+              homeWinProb,
+              awayWinProb
+            } : null
+          };
+          item.snapshot = getLockedSnapshot(item);
+          collected.push(item);
+        }
+      }
+
+      state.events = collected;
+      state.selectedLeague = "ALL";
+      document.getElementById("lastUpdated").textContent =
+        `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+      renderAll();
+    }
+
+    function filteredEvents() {
+      return state.events.filter((ev) => {
+        if (state.status === "live" && ev.stateCode !== "in") return false;
+        if (state.status === "finished" && ev.stateCode !== "post") return false;
+        if (state.status === "odds" && !ev.odds) return false;
+        if (state.selectedLeague !== "ALL" && ev.league !== state.selectedLeague) return false;
+        if (state.search.trim()) {
+          const q = state.search.toLowerCase();
+          const hay = `${ev.league} ${ev.home.name} ${ev.away.name}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderLogo(team) {
+      if (team.logo) {
+        return `<img class="logo-img" src="${team.logo}" alt="${team.name}" onerror="this.style.display='none'" />`;
+      }
+      const initials = (team.name || "?").slice(0, 2).toUpperCase();
+      return `<span class="logo-fallback">${initials}</span>`;
+    }
+
+    function renderAll() {
+      const dayLabel = state.day === "custom" ? state.customDate : state.day[0].toUpperCase() + state.day.slice(1);
+      const statusLabel = { all: "All Games", live: "LIVE", finished: "Finished", odds: "Odds" }[state.status];
+      document.getElementById("breadcrumb").textContent = `${SPORT_NAMES[state.sport]} » ${dayLabel} » ${statusLabel}`;
+
+      const list = filteredEvents();
+      document.getElementById("matchCounter").textContent = `${list.length} events`;
+
+      // Group by league
+      const groups = new Map();
+      for (const ev of state.events) {
+        if (!groups.has(ev.league)) groups.set(ev.league, []);
+        groups.get(ev.league).push(ev);
+      }
+
+      // Sidebar quick jump
+      const jumpEl = document.getElementById("leagueJumpList");
+      jumpEl.innerHTML = `<button class="league-jump ${state.selectedLeague === "ALL" ? "active" : ""}" data-league="ALL"><span>All Leagues</span><span class="count-pill">${state.events.length}</span></button>`;
+      for (const [league, arr] of groups.entries()) {
+        const btn = document.createElement("button");
+        btn.className = `league-jump ${state.selectedLeague === league ? "active" : ""}`;
+        btn.dataset.league = league;
+        btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${league}</span><span class="count-pill">${arr.length}</span>`;
+        btn.addEventListener("click", () => {
+          state.selectedLeague = league;
+          renderAll();
+        });
+        jumpEl.appendChild(btn);
+      }
+      jumpEl.querySelector('[data-league="ALL"]').addEventListener("click", () => {
+        state.selectedLeague = "ALL";
+        renderAll();
+      });
+  // Feed
+      const container = document.getElementById("feedContainer");
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-box">No matches found for this filter on ESPN. Try another day, sport, or "All Games".</div>`;
+      } else {
+        const visibleGroups = new Map();
+        for (const ev of list) {
+          if (!visibleGroups.has(ev.league)) visibleGroups.set(ev.league, []);
+          visibleGroups.get(ev.league).push(ev);
+        }
+
+        container.innerHTML = "";
+        for (const [league, items] of visibleGroups.entries()) {
+          const sec = document.createElement("section");
+          sec.className = "league-group";
+          sec.innerHTML = `
+            <div class="league-header">
+              <div class="league-left">
+                <span class="league-badge">${SPORT_NAMES[state.sport]}</span>
+                <span>${league}</span>
+              </div>
+              <button class="standings-link" type="button" data-standings-league="${league}">Standings</button>
+            </div>
+          `;
+
+          for (const ev of items) {
+            const row = document.createElement("div");
+            row.className = "event-row";
+            const stClass = ev.stateCode === "in" ? "live" : ev.stateCode === "post" ? "done" : "";
+            const timeStr = new Date(ev.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            const oddsText = ev.odds?.details || (ev.odds?.overUnder ? `O/U ${ev.odds.overUnder}` : "");
+
+            row.innerHTML = `
+              <div class="ev-status ${stClass}">
+                <span>${ev.stateCode === "pre" ? timeStr : ev.shortDetail}</span>
+                ${ev.stateCode === "in" ? `<span style="font-size:9px;">LIVE</span>` : ""}
+              </div>
+              <div class="competitor home"><span>${ev.home.name}</span>${renderLogo(ev.home)}</div>
+              <div class="ev-score">${ev.stateCode === "pre" ? "vs" : `${ev.home.score} - ${ev.away.score}`}</div>
+              <div class="competitor away">${renderLogo(ev.away)}<span>${ev.away.name}</span></div>
+              <div class="ev-right">
+                <span class="cs-pill">CS ${ev.snapshot.estScore}</span>
+                ${oddsText ? `<span class="odds-txt">${oddsText}</span>` : ""}
+              </div>
+            `;
+            row.addEventListener("click", () => openMatchModal(ev, "prestat"));
+            sec.appendChild(row);
+          }
+
+          sec.querySelector(".standings-link").addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (items[0]) openMatchModal(items[0], "standings");
+          });
+
+          container.appendChild(sec);
+        }
+      }
+
+      renderTop10();
+    }
+
+    function renderTop10() {
+      const topEl = document.getElementById("top10List");
+      document.getElementById("topDateTag").textContent = state.day === "custom" ? state.customDate : state.day.toUpperCase();
+
+      const candidates = [];
+      for (const ev of state.events) {
+        for (const side of ["home", "away"]) {
+          const team = ev[side];
+          const rate = parseRecordWinRate(team.record);
+          const score = rate + (ev.stateCode === "in" ? 0.08 : 0);
+          candidates.push({
+            ev,
+            name: team.name,
+            record: team.record || "—",
+            league: ev.league,
+            score
+          });
+        }
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+      const top10 = candidates.slice(0, 10);
+
+      if (!top10.length) {
+        topEl.innerHTML = `<li class="top-item"><span class="rank">-</span><div class="team-meta"><span class="team-name">No teams today</span></div></li>`;
+        return;
+      }
+
+      topEl.innerHTML = "";
+      top10.forEach((t, idx) => {
+        const li = document.createElement("li");
+        li.className = "top-item";
+        li.innerHTML = `
+          <span class="rank">${idx + 1}</span>
+          <div class="team-meta">
+            <span class="team-name">${t.name}</span>
+            <span class="team-sub">${t.league}</span>
+          </div>
+          <span class="rec-badge">${t.record}</span>
+        `;
+        li.addEventListener("click", () => openMatchModal(t.ev, "prestat"));
+        topEl.appendChild(li);
+      });
+    }
+
+    // Modal & ESPN Summary fetch
+    let summaryCache = {};
+    async function openMatchModal(ev, tab = "prestat") {
+      state.activeEvent = ev;
+      state.activeTab = tab;
+
+      document.getElementById("modalLeague").textContent = ev.league;
+      document.getElementById("modalMeta").textContent = `${ev.shortDetail}${ev.venue ? ` · ${ev.venue}` : ""}`;
+      document.getElementById("modalTeams").innerHTML = `
+        <div class="competitor home" style="font-size:14px;"><span>${ev.home.name}</span>${renderLogo(ev.home)}</div>
+        <div class="ev-score" style="font-size:18px;">${ev.stateCode === "pre" ? "VS" : `${ev.home.score} - ${ev.away.score}`}</div>
+        <div class="competitor away" style="font-size:14px;">${renderLogo(ev.away)}<span>${ev.away.name}</span></div>
+      `;
+
+      document.querySelectorAll(".m-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.getElementById("modalBackdrop").classList.add("open");
+
+      if (!summaryCache[ev.id] && ev.summaryBase) {
+        try {
+          const r = await fetch(`${ev.summaryBase}?event=${ev.id}`);
+          if (r.ok) summaryCache[ev.id] = await r.json();
+        } catch (_) {}
+      }
+      renderModalTab();
+    }
+
+    function renderModalTab() {
+      const ev = state.activeEvent;
+      const body = document.getElementById("modalBody");
+      const summary = summaryCache[ev.id] || {};
+      const snap = ev.snapshot;
+
+      if (state.activeTab === "prestat") {
+        body.innerHTML = `
+          <div class="cs-box">
+            <div>
+              <div style="font-size:11px; font-weight:800; text-transform:uppercase;">Estimated Correct Score</div>
+              <div style="font-size:11px; color:var(--muted);">Locked pre-match snapshot (localStorage) · ${ev.home.record || "N/A"} vs ${ev.away.record || "N/A"}</div>
+            </div>
+            <div class="cs-val">${snap.estScore}</div>
+          </div>
+          <div class="stat-row"><span class="stat-val">${snap.possessionHome}%</span><span class="stat-label">Possession %</span><span class="stat-val right">${snap.possessionAway}%</span></div>
+          <div class="stat-row"><span class="stat-val">${snap.avgShotsH}</span><span class="stat-label">Avg Shots</span><span class="stat-val right">${snap.avgShotsA}</span></div>
+          <div class="stat-row"><span class="stat-val">${snap.avgSotH}</span><span class="stat-label">Avg SOT</span><span class="stat-val right">${snap.avgSotA}</span></div>
+          <div class="stat-row"><span class="stat-val">${snap.avgCornersH}</span><span class="stat-label">Avg Corners</span><span class="stat-val right">${snap.avgCornersA}</span></div>
+          <div class="stat-row"><span class="stat-val">${snap.avgFoulsH}</span><span class="stat-label">Avg Fouls</span><span class="stat-val right">${snap.avgFoulsA}</span></div>
+          <div class="stat-row"><span class="stat-val">${snap.avgYellowH}</span><span class="stat-label">Avg Yellow Cards</span><span class="stat-val right">${snap.avgYellowA}</span></div>
+        `;
+      } else if (state.activeTab === "livestats") {
+        const boxTeams = summary.boxscore?.teams || [];
+        if (!boxTeams.length) {
+          body.innerHTML = `<div class="empty-box">No live box-score stats returned by ESPN for this event yet.</div>`;
+        } else {
+          const t0 = boxTeams[0]?.statistics || [];
+          const t1 = boxTeams[1]?.statistics || [];
+          const rows = t0.slice(0, 12).map((s, i) => `
+            <div class="stat-row">
+              <span class="stat-val">${s.displayValue ?? "-"}</span>
+              <span class="stat-label">${s.label || s.name}</span>
+              <span class="stat-val right">${t1[i]?.displayValue ?? "-"}</span>
+            </div>
+          `).join("");
+          body.innerHTML = rows || `<div class="empty-box">Stats unavailable.</div>`;
+        }
+      } else if (state.activeTab === "summary") {
+        const plays = (summary.keyEvents || []).slice(-12).reverse();
+        if (!plays.length) {
+          body.innerHTML = `<div class="empty-box">${ev.name} — No key events recorded yet on ESPN.</div>`;
+        } else {
+          body.innerHTML = plays.map((p) => `
+            <div style="padding:8px; border-radius:5px; background:var(--bg-card); border:1px solid var(--border);">
+              <strong style="color:var(--accent);">${p.clock?.displayValue || ""}</strong> — ${p.text || p.type?.text || "Event"}
+            </div>
+          `).join("");
+        }
+      } else if (state.activeTab === "h2h") {
+        const games = summary.headToHeadGames || summary.header?.competitions?.[0]?.previousMeetings || [];
+        if (!games.length) {
+          body.innerHTML = `<div class="empty-box">No H2H history returned by ESPN for this matchup.</div>`;
+        } else {
+          body.innerHTML = games.map((g) => `
+            <div style="padding:8px; border-radius:5px; background:var(--bg-card); border:1px solid var(--border);">
+              ${g.name || g.shortName || "Previous meeting"}
+            </div>
+          `).join("");
+        }
+      } else if (state.activeTab === "standings") {
+        const groups = summary.standings?.groups || [];
+        const entries = groups[0]?.standings?.entries || [];
+        if (!entries.length) {
+          body.innerHTML = `<div class="empty-box">Standings data not included in ESPN summary for this competition.</div>`;
+        } else {
+          body.innerHTML = `
+            <table>
+              <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>PTS</th></tr></thead>
+              <tbody>
+                ${entries.slice(0, 20).map((e, i) => {
+                  const getStat = (n) => e.stats?.find((s) => s.name === n)?.displayValue ?? "-";
+                  return `<tr><td>${i + 1}</td><td>${e.team?.displayName || ""}</td><td>${getStat("gamesPlayed")}</td><td>${getStat("wins")}</td><td>${getStat("ties")}</td><td>${getStat("losses")}</td><td><strong>${getStat("points")}</strong></td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          `;
+        }
+      }
+    }
+
+    // Event wiring
+    document.querySelectorAll("#sportRow .f-btn[data-sport]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#sportRow .f-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.sport = btn.dataset.sport;
+        fetchAllEvents();
+      });
     });
+
+    document.getElementById("moreSportsBtn").addEventListener("click", () => {
+      const next = state.sport === "mma" ? "golf" : "mma";
+      state.sport = next;
+      document.querySelectorAll("#sportRow .f-btn").forEach((b) => b.classList.remove("active"));
+      fetchAllEvents();
+    });
+
+    document.querySelectorAll("#dateRow .f-btn[data-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#dateRow .f-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.day = btn.dataset.day;
+        fetchAllEvents();
+      });
+    });
+
+    const customDateInput = document.getElementById("customDateInput");
+    document.getElementById("moreDaysBtn").addEventListener("click", () => {
+      customDateInput.style.display = customDateInput.style.display === "none" ? "inline-block" : "none";
+      if (!customDateInput.value) customDateInput.value = new Date().toISOString().slice(0, 10);
+    });
+    customDateInput.addEventListener("change", () => {
+      state.day = "custom";
+      state.customDate = customDateInput.value;
+      document.querySelectorAll("#dateRow .f-btn").forEach((b) => b.classList.remove("active"));
+      fetchAllEvents();
+    });
+
+    document.querySelectorAll("#statusRow .f-btn[data-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#statusRow .f-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.status = btn.dataset.status;
+        renderAll();
+      });
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", fetchAllEvents);
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderAll();
+    });
+
+    document.querySelectorAll(".m-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".m-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeTab = btn.dataset.tab;
+        renderModalTab();
+      });
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    });
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") e.currentTarget.classList.remove("open");
+    });
+
+    // Initial load + auto-refresh every 60s
+    fetchAllEvents();
+    setInterval(fetchAllEvents, 60000);
   </script>
 </body>
 </html>
